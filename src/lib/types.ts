@@ -2,6 +2,7 @@ export interface ProductVariant {
   label: string;
   value: string;
   price?: number;
+  mrp?: number;
   stock?: number;
 }
 

@@ -666,12 +666,13 @@ function ProductFormDialog({
 
   const presetImages = [
     "/products/satnam/khari-sing.webp",
-    "/products/satnam/mori-sing.webp",
     "/products/satnam/khara-chana.webp",
-    "/products/satnam/mora-chana.webp",
-    "/products/satnam/masala-sing.webp",
-    "/products/satnam/masala-chana-10.webp",
+    "/products/satnam/khara-chana-back.webp",
     "/products/satnam/masala-chana-family.webp",
+    "/products/satnam/masala-chana-back.webp",
+    "/products/satnam/khari-sing-10.webp",
+    "/products/satnam/masala-chana-10.webp",
+    "/products/satnam/masala-sing-10.webp",
   ];
 
   const save = async () => {

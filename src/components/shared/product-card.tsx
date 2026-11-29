@@ -35,8 +35,11 @@ export function ProductCard({ product, className, compact = false }: ProductCard
   const wishlist = useWishlist();
   const isWished = wishlist.has(product.id);
 
-  const discount = discountPercent(product.price, product.salePrice);
-  const price = effectivePrice(product.price, product.salePrice);
+  const variant = product.variants?.[0];
+  const baseMrp = variant?.mrp ?? product.price;
+  const effectiveSale = variant?.price != null ? variant.price : product.salePrice;
+  const discount = discountPercent(baseMrp, effectiveSale);
+  const price = effectivePrice(baseMrp, effectiveSale);
   const images = product.images?.length ? product.images : ["/products/satnam/khari-sing.webp"];
 
   const handleAddToCart = async (e: React.MouseEvent) => {
@@ -46,16 +49,15 @@ export function ProductCard({ product, className, compact = false }: ProductCard
       return;
     }
     setAdding(true);
-    const variant = product.variants?.[0];
     addItem({
       productId: product.id,
       slug: product.slug,
       name: product.name,
       image: images[0],
-      price: product.price,
-      salePrice: product.salePrice,
+      price: baseMrp,
+      salePrice: effectiveSale,
       quantity: 1,
-      weight: product.weight || variant?.label,
+      weight: variant?.label || product.weight || undefined,
       variant: variant?.value,
       maxStock: product.stockQuantity,
     });
@@ -214,13 +216,13 @@ export function ProductCard({ product, className, compact = false }: ProductCard
               </span>
               {discount > 0 && (
                 <span className="text-xs text-muted-foreground line-through">
-                  {formatINR(product.price)}
+                  {formatINR(baseMrp)}
                 </span>
               )}
             </div>
             {discount > 0 && (
               <span className="text-[10px] font-semibold text-destructive">
-                Save {formatINR(product.price - price)}
+                Save {formatINR(baseMrp - price)}
               </span>
             )}
           </div>

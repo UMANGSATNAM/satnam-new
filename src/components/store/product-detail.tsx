@@ -103,10 +103,11 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
     );
   }
 
-  const discount = discountPercent(product.price, product.salePrice);
   const variant = product.variants?.[selectedVariant] || product.variants?.[0];
-  const variantPrice = variant?.price != null ? variant.price : effectivePrice(product.price, product.salePrice);
-  const basePrice = variant?.price != null ? variant.price : product.price;
+  const basePrice = variant?.mrp ?? product.price;
+  const variantSale = variant?.price != null ? variant.price : product.salePrice;
+  const variantPrice = effectivePrice(basePrice, variantSale);
+  const discount = discountPercent(basePrice, variantSale);
   const images = product.images?.length ? product.images : ["/products/satnam/khari-sing.webp"];
   const isWished = wishlist.has(product.id);
 
@@ -125,10 +126,10 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
       slug: product.slug,
       name: product.name,
       image: images[0],
-      price: product.price,
-      salePrice: variant?.price ?? product.salePrice,
+      price: basePrice,
+      salePrice: variantSale,
       quantity,
-      weight: product.weight || variant?.label,
+      weight: variant?.label || product.weight || undefined,
       variant: variant?.value,
       maxStock: product.stockQuantity,
     });
@@ -151,10 +152,10 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
       slug: product.slug,
       name: product.name,
       image: images[0],
-      price: product.price,
-      salePrice: variant?.price ?? product.salePrice,
+      price: basePrice,
+      salePrice: variantSale,
       quantity,
-      weight: product.weight || variant?.label,
+      weight: variant?.label || product.weight || undefined,
       variant: variant?.value,
       maxStock: product.stockQuantity,
     });

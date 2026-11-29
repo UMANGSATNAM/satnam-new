@@ -253,18 +253,19 @@ function TenRupeePacks({
       <div className="pointer-events-none absolute -bottom-20 right-10 h-64 w-64 rounded-full bg-white/25" />
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[280px_1fr]">
         <div className="flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
-          <span className="flex h-24 w-24 rotate-[-8deg] items-center justify-center rounded-full bg-[#1f3554] font-display text-4xl font-extrabold text-[#ffe27a] shadow-xl ring-4 ring-white">
-            ₹10
+          <span className="flex h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-[#1f3554] font-display text-[#ffe27a] shadow-xl ring-4 ring-white">
+            <span className="text-3xl font-extrabold leading-none">10×</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider">₹100</span>
           </span>
           <h2 className="font-display text-3xl font-extrabold text-[#1f2a24] sm:text-4xl">{config.tenPacksTitle}</h2>
           <p className="max-w-xs text-sm text-[#1f2a24]/75">
-            Handy ₹10 packs of your favourite Satnam snacks — for the bag, the office drawer or the tiffin.
+            10 handy ₹10 pouches in one value pack (₹100) — perfect for the bag, office drawer or school tiffin.
           </p>
           <Button
             className="gap-2 rounded-full bg-[#1f3554] px-6 hover:bg-[#162741]"
             onClick={() => navigate(`/category/${cat!.slug}`)}
           >
-            Shop all ₹10 packs <ArrowRight size={16} />
+            Shop all Pack of 10 <ArrowRight size={16} />
           </Button>
         </div>
         <Rail arrows={list.length > 3}>

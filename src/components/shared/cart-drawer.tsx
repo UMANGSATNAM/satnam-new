@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Minus, Plus, Trash2, ShoppingBag, X, ArrowRight, Tag, Truck } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, X, ArrowRight, Tag, Truck, MessageCircle } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -15,16 +15,21 @@ import { useRouter } from "@/lib/router";
 import { formatINR } from "@/lib/utils";
 import { useState } from "react";
 import { toast } from "sonner";
+import { WhatsAppOrderModal } from "@/components/shared/whatsapp-order-modal";
+import { DEFAULT_SETTINGS, type Settings } from "@/lib/types";
 
 interface CartDrawerProps {
-  freeShippingThreshold: number;
+  freeShippingThreshold?: number;
+  settings?: Settings;
 }
 
-export function CartDrawer({ freeShippingThreshold }: CartDrawerProps) {
+export function CartDrawer({ freeShippingThreshold, settings = DEFAULT_SETTINGS }: CartDrawerProps) {
+  const actualFreeShipping = freeShippingThreshold ?? settings.freeShippingThreshold ?? 499;
   const { isOpen, closeCart, items, updateQuantity, removeItem, subtotal, couponCode, couponDiscount, setCoupon } = useCart();
   const { navigate } = useRouter();
   const [couponInput, setCouponInput] = useState("");
   const [validating, setValidating] = useState(false);
+  const [waModalOpen, setWaModalOpen] = useState(false);
 
   const handleCheckout = () => {
     closeCart();
