@@ -123,7 +123,7 @@ export function DistributorPage({ settings }: DistributorPageProps) {
   };
 
   const openWhatsApp = () => {
-    const num = (settings.whatsappNumber || settings.phone || "918155992672").replace(/\D/g, "");
+    const num = (settings.whatsappNumber || settings.phone || "918849866193").replace(/\D/g, "");
     const text = encodeURIComponent(
       `Namaste Satnam Team! Main distribution / dealership ke liye apply karna chahta hoon.\nName: ${form.name || "-"}\nFirm: ${form.firmName || "-"}\nCity/State: ${form.cityState || "-"}\nType: ${form.partnerType}`
     );
@@ -280,8 +280,8 @@ export function DistributorPage({ settings }: DistributorPageProps) {
                     {settings.phone}
                   </a>
                   <span className="text-muted-foreground">|</span>
-                  <a href="tel:+918849866193" className="font-medium text-foreground hover:text-primary">
-                    +91 88498 66193
+                  <a href="tel:+918155992672" className="font-medium text-foreground hover:text-primary">
+                    +91 81559 92672
                   </a>
                 </div>
               </div>

@@ -163,7 +163,7 @@ export const DEFAULT_SETTINGS: Settings = {
   brandName: "Satnam Singh Chana",
   tagline: "Quality is our recipe! • Since 1992",
   email: "info@satnamsingchana.in",
-  phone: "+91 81559 92672",
+  phone: "+91 88498 66193",
   address: "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170",
   facebook: "https://facebook.com",
   twitter: "https://twitter.com",
