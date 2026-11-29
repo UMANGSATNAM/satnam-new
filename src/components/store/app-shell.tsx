@@ -21,6 +21,7 @@ import {
   FAQPage,
 } from "@/components/store/policy-pages";
 import { AboutPage, ContactPage, RecipesPage } from "@/components/store/static-pages";
+import { DistributorPage } from "@/components/store/distributor-page";
 import { AdminApp } from "@/components/admin/admin-app";
 import { useRouter } from "@/lib/router";
 import type { Product, Category, Settings } from "@/lib/types";
@@ -106,6 +107,8 @@ export function AppShell({ products, categories, settings, storefront }: AppShel
     content = <FAQPage settings={settings} />;
   } else if (segments[0] === "about") {
     content = <AboutPage />;
+  } else if (segments[0] === "distribution" || segments[0] === "distributor" || segments[0] === "distributors") {
+    content = <DistributorPage settings={settings} />;
   } else if (segments[0] === "contact") {
     content = <ContactPage settings={settings} />;
   } else if (segments[0] === "recipes") {

@@ -56,6 +56,7 @@ export function Footer({ categories, settings, logoUrl }: FooterProps) {
   const quickLinks = [
     { label: "Home", path: "/" },
     { label: "All Products", path: "/products" },
+    { label: "Become a Distributor", path: "/distribution" },
     { label: "Track Your Order", path: "/track" },
     { label: "My Account & Orders", path: "/account" },
     { label: "My Wishlist", path: "/wishlist" },

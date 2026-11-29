@@ -33,7 +33,7 @@ export function AboutPage() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="relative h-64 overflow-hidden rounded-2xl md:h-full">
           <div className="absolute inset-0 grid grid-cols-3 items-center gap-2 bg-[#efe4d0] p-4">
-            {["khari-sing", "khara-chana", "mori-sing", "mora-chana", "masala-sing", "masala-chana-10"].map((n) => (
+            {["khari-sing", "khara-chana", "masala-chana-family", "khari-sing-10", "masala-chana-10", "masala-sing-10"].map((n) => (
               <div key={n} className="relative aspect-square [filter:drop-shadow(0_8px_10px_rgba(0,0,0,0.2))]">
                 <Image src={`/products/satnam/${n}.webp`} alt="Satnam pack" fill className="object-contain" sizes="20vw" />
               </div>

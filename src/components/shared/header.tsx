@@ -121,6 +121,7 @@ export function Header({ categories, settings, homeConfig }: HeaderProps) {
   const navLinks = [
     { label: "Home", path: "/" },
     { label: "Products", path: "/products" },
+    { label: "Distribution", path: "/distribution" },
     { label: "Track Order", path: "/track" },
     { label: "My Orders", path: "/account" },
     { label: "Recipes", path: "/recipes" },
