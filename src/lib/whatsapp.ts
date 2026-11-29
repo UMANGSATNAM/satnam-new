@@ -4,11 +4,11 @@
  */
 
 export function cleanWhatsAppPhone(phone?: string): string {
-  if (!phone) return "919876543210";
+  if (!phone) return "918155992672";
   const digits = phone.replace(/\D/g, "");
   if (digits.length === 10) return `91${digits}`;
   if (digits.length === 12 && digits.startsWith("91")) return digits;
-  return digits || "919876543210";
+  return digits || "918155992672";
 }
 
 export function buildWhatsAppUrl(phone: string, message: string): string {

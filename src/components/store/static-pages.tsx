@@ -161,7 +161,11 @@ export function ContactPage({ settings }: { settings: Settings }) {
                 </div>
                 <div>
                   <p className="font-semibold">Phone</p>
-                  <a href={`tel:${settings.phone}`} className="text-primary hover:underline">{settings.phone}</a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a href={`tel:${settings.phone}`} className="text-primary hover:underline">{settings.phone}</a>
+                    <span className="text-muted-foreground">|</span>
+                    <a href="tel:+918849866193" className="text-primary hover:underline">+91 88498 66193</a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-3">

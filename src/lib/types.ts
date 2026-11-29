@@ -161,10 +161,10 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   brandName: "Satnam Singh Chana",
-  tagline: "Taste of Tradition",
-  email: "info@satnamsinghchana.com",
-  phone: "+919876543210",
-  address: "Satnam Singh Chana, Industrial Area, Delhi, India",
+  tagline: "Quality is our recipe! • Since 1992",
+  email: "info@satnamsingchana.in",
+  phone: "+91 81559 92672",
+  address: "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170",
   facebook: "https://facebook.com",
   twitter: "https://twitter.com",
   instagram: "https://instagram.com",

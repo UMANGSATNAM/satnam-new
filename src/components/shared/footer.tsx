@@ -149,7 +149,10 @@ export function Footer({ categories, settings, logoUrl }: FooterProps) {
               <Mail size={14} className="shrink-0" /> {settings.email}
             </a>
             <a href={`tel:${settings.phone}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary">
-              <Phone size={14} className="shrink-0" /> {settings.phone}
+              <Phone size={14} className="shrink-0" /> {settings.phone} | +91 88498 66193
+            </a>
+            <a href="https://www.satnamsingchana.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
+              🌐 www.satnamsingchana.in
             </a>
           </div>
           <div className="flex gap-2 pt-1">

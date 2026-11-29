@@ -275,9 +275,15 @@ export function DistributorPage({ settings }: DistributorPageProps) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone size={16} className="shrink-0 text-primary" />
-                <a href={`tel:${settings.phone}`} className="font-medium text-foreground hover:text-primary">
-                  {settings.phone}
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href={`tel:${settings.phone}`} className="font-medium text-foreground hover:text-primary">
+                    {settings.phone}
+                  </a>
+                  <span className="text-muted-foreground">|</span>
+                  <a href="tel:+918849866193" className="font-medium text-foreground hover:text-primary">
+                    +91 88498 66193
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail size={16} className="shrink-0 text-primary" />
