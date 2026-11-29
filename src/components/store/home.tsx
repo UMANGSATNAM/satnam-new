@@ -115,29 +115,34 @@ function HeroSlider({ banners, autoplay }: { banners: Banner[]; autoplay: number
           <button
             onClick={() => go(-1)}
             aria-label="Previous banner"
-            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-foreground shadow-lg backdrop-blur transition hover:bg-white md:flex"
+            className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-foreground shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white md:flex"
           >
             <ChevronLeft size={20} />
           </button>
           <button
             onClick={() => go(1)}
             aria-label="Next banner"
-            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-foreground shadow-lg backdrop-blur transition hover:bg-white md:flex"
+            className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-foreground shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white md:flex"
           >
             <ChevronRight size={20} />
           </button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-            {banners.map((b, i) => (
-              <button
-                key={b.id}
-                onClick={() => setIndex(i)}
-                aria-label={`Go to banner ${i + 1}`}
-                className={cn(
-                  "h-2.5 rounded-full transition-all",
-                  i === index ? "w-8 bg-[#0f6b43]" : "w-2.5 bg-black/25 hover:bg-black/40"
-                )}
-              />
-            ))}
+          <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-black/10 bg-white/80 px-3.5 py-1.5 shadow-md backdrop-blur-md">
+            <span className="font-mono text-[11px] font-bold tracking-wider text-foreground/75">
+              0{index + 1} / 0{count}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {banners.map((b, i) => (
+                <button
+                  key={b.id}
+                  onClick={() => setIndex(i)}
+                  aria-label={`Go to banner ${i + 1}`}
+                  className={cn(
+                    "h-2 rounded-full transition-all duration-300",
+                    i === index ? "w-7 bg-[#0f6b43]" : "w-2 bg-black/20 hover:bg-black/40"
+                  )}
+                />
+              ))}
+            </div>
           </div>
         </>
       )}

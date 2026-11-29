@@ -210,37 +210,169 @@ export function BannerView({
   );
 
   if (variant === "hero") {
+    const heroBg = banner.bgColor || "#f3d98b";
     return (
       <div
         onClick={onClick}
-        className={cn("group relative w-full overflow-hidden", !preview && banner.ctaLink && "cursor-pointer")}
-        style={{ backgroundColor: banner.bgColor || "#f3d98b" }}
+        className={cn(
+          "group relative w-full overflow-hidden",
+          !preview && banner.ctaLink && "cursor-pointer"
+        )}
+        style={{
+          background: light
+            ? `radial-gradient(120% 100% at 80% 30%, ${accent}33 0%, transparent 55%), linear-gradient(135deg, ${heroBg} 0%, #0d1b14 100%)`
+            : `radial-gradient(90% 110% at 78% 45%, rgba(255,255,255,0.75) 0%, transparent 58%), linear-gradient(125deg, ${heroBg} 0%, #fbf6ea 100%)`,
+        }}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(255,255,255,0.45),transparent_55%)]" />
-        <Leaves color={light ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.10)"} className="pointer-events-none absolute -bottom-6 left-[42%] hidden h-64 w-64 md:block" />
-        <Leaves color={light ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.08)"} className="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rotate-180" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 pb-10 pt-8 sm:px-8 md:grid-cols-[1.15fr_1fr] md:py-14 lg:min-h-[460px]">
-          <div className={cn("flex flex-col gap-3 sm:gap-4", textColor)}>
-            {banner.eyebrow && (
+        {/* Subtle architectural grid & botanical depth */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: `radial-gradient(${light ? "#ffffff" : "#1f2a24"} 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <Leaves
+          color={light ? "rgba(255,255,255,0.16)" : "rgba(15,107,67,0.08)"}
+          className="pointer-events-none absolute -bottom-10 left-[38%] hidden h-72 w-72 md:block"
+        />
+        <Leaves
+          color={light ? "rgba(255,255,255,0.12)" : "rgba(15,107,67,0.06)"}
+          className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rotate-180"
+        />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-8 sm:px-8 md:grid-cols-[1.15fr_0.95fr] md:py-16 lg:min-h-[540px] lg:gap-12">
+          {/* Left: Editorial copy & CTAs */}
+          <div className={cn("relative z-10 flex flex-col gap-4 sm:gap-5", textColor)}>
+            <div className="flex flex-wrap items-center gap-2">
+              {banner.eyebrow && (
+                <span
+                  className="inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] backdrop-blur-sm sm:text-xs"
+                  style={{
+                    backgroundColor: light ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.72)",
+                    borderColor: light ? "rgba(255,255,255,0.22)" : `${accent}33`,
+                    color: light ? "#ffe08a" : accent,
+                  }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                  {banner.eyebrow}
+                </span>
+              )}
               <span
-                className="w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs"
-                style={{ backgroundColor: light ? "rgba(255,255,255,0.18)" : `${accent}1f`, color: light ? "#fff" : accent }}
+                className={cn(
+                  "hidden items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide sm:inline-flex",
+                  light ? "bg-white/10 text-white/85" : "bg-black/[0.05] text-[#1f2a24]/75"
+                )}
               >
-                {banner.eyebrow}
+                Est. 1992 • Unjha, Gujarat
               </span>
-            )}
+            </div>
+
             <Title
               banner={banner}
-              className="font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+              className="font-display text-[2.25rem] font-extrabold leading-[1.03] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]"
             />
-            <span className={cn("h-[3px] w-16 rounded-full", light ? "bg-white/60" : "bg-black/20")} />
-            {banner.subtitle && <p className={cn("max-w-md text-sm sm:text-lg", subColor)}>{banner.subtitle}</p>}
+
+            {banner.subtitle && (
+              <p className={cn("max-w-lg text-sm leading-relaxed sm:text-lg", subColor)}>
+                {banner.subtitle}
+              </p>
+            )}
+
+            {/* CTA Cluster */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {cta}
+              {!preview && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate("/products");
+                  }}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all hover:scale-[1.02] sm:py-3",
+                    light
+                      ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
+                      : "border-[#1f2a24]/20 bg-white/75 text-[#1f2a24] hover:bg-white"
+                  )}
+                >
+                  Explore All Packs
+                </button>
+              )}
               {banner.couponCode && <CouponChip code={banner.couponCode} light={light} />}
             </div>
+
+            {/* Brand credibility metrics bar */}
+            <div
+              className={cn(
+                "mt-2 grid max-w-md grid-cols-3 gap-3 border-t pt-4",
+                light ? "border-white/15" : "border-black/10"
+              )}
+            >
+              <div>
+                <div className="font-display text-lg font-extrabold sm:text-xl">32+ Yrs</div>
+                <div className={cn("text-[11px] font-medium", subColor)}>Roasting Legacy</div>
+              </div>
+              <div>
+                <div className="font-display text-lg font-extrabold sm:text-xl">100%</div>
+                <div className={cn("text-[11px] font-medium", subColor)}>No Added Colour</div>
+              </div>
+              <div>
+                <div className="font-display text-lg font-extrabold sm:text-xl">Export</div>
+                <div className={cn("text-[11px] font-medium", subColor)}>Grade Quality</div>
+              </div>
+            </div>
           </div>
-          <div className="flex justify-center md:justify-end md:pr-6">{productImage}</div>
+
+          {/* Right: Gallery-grade product pedestal */}
+          <div className="relative flex items-center justify-center md:justify-end">
+            {/* Concentric halo & warm spotlight behind pack */}
+            <div
+              className="pointer-events-none absolute h-[290px] w-[290px] rounded-full border sm:h-[380px] sm:w-[380px] lg:h-[430px] lg:w-[430px]"
+              style={{
+                borderColor: light ? "rgba(255,255,255,0.14)" : "rgba(15,107,67,0.12)",
+                background: light
+                  ? "radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%)"
+                  : "radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.2) 60%, transparent 75%)",
+              }}
+            />
+            <div
+              className="pointer-events-none absolute h-[220px] w-[220px] rounded-full border border-dashed sm:h-[290px] sm:w-[290px] lg:h-[330px] lg:w-[330px]"
+              style={{
+                borderColor: light ? "rgba(255,224,138,0.25)" : `${accent}26`,
+              }}
+            />
+
+            {/* Floating studio pack shot */}
+            {banner.image && (
+              <div className="relative z-10 aspect-square w-[74%] max-w-[440px] transition-transform duration-700 ease-out [filter:drop-shadow(0_28px_36px_rgba(0,0,0,0.28))] group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[85%]">
+                <SmartImg
+                  src={banner.image}
+                  alt={banner.title}
+                  priority={priority}
+                  sizes="(max-width: 768px) 75vw, 38vw"
+                  className="object-contain"
+                />
+              </div>
+            )}
+
+            {/* Floating glassmorphic quality badge */}
+            <div
+              className={cn(
+                "absolute bottom-2 right-2 z-20 hidden rounded-2xl border px-3.5 py-2.5 shadow-xl backdrop-blur-md sm:block md:bottom-4 md:right-0",
+                light
+                  ? "border-white/20 bg-black/40 text-white"
+                  : "border-white/80 bg-white/85 text-[#1f2a24]"
+              )}
+            >
+              <div className="text-[10px] font-bold uppercase tracking-widest opacity-70">
+                Traditionally Roasted
+              </div>
+              <div className="font-display text-sm font-extrabold">
+                High Protein • Zero Oil*
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );
