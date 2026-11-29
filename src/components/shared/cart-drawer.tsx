@@ -64,9 +64,8 @@ export function CartDrawer({ freeShippingThreshold, settings = DEFAULT_SETTINGS 
     setCouponInput("");
   };
 
-  const total = Math.max(0, subtotal() - couponDiscount);
-  const remainingForFreeShip = Math.max(0, freeShippingThreshold - total);
-  const freeShipProgress = Math.min(100, (total / freeShippingThreshold) * 100);
+  const total = Math.max(0, subtotal());
+  const weightInfo = calculateWeightShipping(items);
 
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && closeCart()}>
@@ -100,25 +99,12 @@ export function CartDrawer({ freeShippingThreshold, settings = DEFAULT_SETTINGS 
           </div>
         ) : (
           <>
-            {/* Free shipping progress */}
+            {/* Shipping rate strip */}
             <div className="border-b border-border bg-primary/5 px-4 py-2.5">
-              {remainingForFreeShip > 0 ? (
-                <p className="text-xs text-foreground">
-                  <Truck size={13} className="mr-1 inline text-primary" />
-                  Add <span className="font-bold text-primary">{formatINR(remainingForFreeShip)}</span> more for FREE shipping! 🚚
-                </p>
-              ) : (
-                <p className="text-xs font-semibold text-primary">
-                  <Truck size={13} className="mr-1 inline" />
-                  🎉 You've unlocked FREE shipping!
-                </p>
-              )}
-              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${freeShipProgress}%` }}
-                />
-              </div>
+              <p className="text-[11px] font-medium text-foreground">
+                <Truck size={13} className="mr-1 inline text-primary" />
+                Delivery: <span className="font-semibold">Gujarat ₹20/kg</span> • <span className="font-semibold">Mumbai ₹30/kg</span> • <span className="font-semibold">Other ₹50/kg</span>
+              </p>
             </div>
 
             {/* Items */}
@@ -186,58 +172,25 @@ export function CartDrawer({ freeShippingThreshold, settings = DEFAULT_SETTINGS 
               </div>
             </div>
 
-            {/* Coupon + summary */}
+            {/* Summary */}
             <div className="border-t border-border bg-card px-4 py-3">
-              {/* Coupon */}
-              {couponCode ? (
-                <div className="mb-3 flex items-center justify-between rounded-lg border border-primary/30 bg-primary/5 px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
-                    <Tag size={13} /> {couponCode}
-                  </span>
-                  <button onClick={removeCoupon} className="text-xs text-muted-foreground hover:text-destructive">
-                    Remove
-                  </button>
-                </div>
-              ) : (
-                <div className="mb-3 flex gap-2">
-                  <Input
-                    value={couponInput}
-                    onChange={(e) => setCouponInput(e.target.value)}
-                    placeholder="Coupon code (try WELCOME10)"
-                    className="h-9 text-sm"
-                  />
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={applyCoupon}
-                    disabled={validating}
-                    className="h-9"
-                  >
-                    Apply
-                  </Button>
-                </div>
-              )}
-
-              {/* Summary */}
               <div className="flex flex-col gap-1.5 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Subtotal</span>
                   <span className="font-semibold">{formatINR(subtotal())}</span>
                 </div>
-                {couponDiscount > 0 && (
-                  <div className="flex justify-between text-primary">
-                    <span>Discount</span>
-                    <span className="font-semibold">-{formatINR(couponDiscount)}</span>
-                  </div>
-                )}
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Shipping</span>
-                  <span className="font-semibold">
-                    {total >= freeShippingThreshold ? "FREE" : "Calculated at checkout"}
+                  <span className="text-muted-foreground">Total Weight</span>
+                  <span className="font-medium">{weightInfo.totalKg} kg ({weightInfo.billedKg} kg slab)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Delivery Charge</span>
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    By city/state at checkout
                   </span>
                 </div>
                 <div className="mt-1 flex justify-between border-t border-border pt-2 text-base">
-                  <span className="font-bold">Total</span>
+                  <span className="font-bold">Subtotal</span>
                   <span className="font-bold text-primary">{formatINR(total)}</span>
                 </div>
               </div>

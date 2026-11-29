@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { db } from "./db";
+import { calculateWeightShipping } from "./shipping";
 
 // Rate limiting in-memory store: IP -> { count, expiresAt }
 const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
@@ -52,7 +53,11 @@ export interface ClientCartItem {
  * Recalculate order subtotal and shipping cost server-side directly from Prisma Product records.
  * Never trust client-submitted unit prices or total amounts!
  */
-export async function calculateVerifiedOrderTotals(items: ClientCartItem[], couponCode?: string) {
+export async function calculateVerifiedOrderTotals(
+  items: ClientCartItem[],
+  _couponCode?: string,
+  location?: { state?: string; city?: string }
+) {
   let subtotal = 0;
   const verifiedItems = [];
 
@@ -113,41 +118,18 @@ export async function calculateVerifiedOrderTotals(items: ClientCartItem[], coup
     });
   }
 
-  // Calculate discount if coupon applies
-  let discount = 0;
-  if (couponCode) {
-    const coupon = await db.coupon.findUnique({
-      where: { code: couponCode.toUpperCase().trim() },
-    });
+  // No promotional discounts / offers
+  const discount = 0;
 
-    if (
-      coupon &&
-      coupon.isActive &&
-      (!coupon.expiresAt || new Date(coupon.expiresAt) > new Date()) &&
-      coupon.usageCount < coupon.usageLimit &&
-      subtotal >= coupon.minOrder
-    ) {
-      if (coupon.type === "PERCENTAGE") {
-        discount = (subtotal * coupon.value) / 100;
-        if (coupon.maxDiscount && discount > coupon.maxDiscount) {
-          discount = coupon.maxDiscount;
-        }
-      } else if (coupon.type === "FLAT") {
-        discount = Math.min(coupon.value, subtotal);
-      }
-    }
-  }
+  // Weight-based & region-based shipping:
+  // Gujarat ₹20/kg | Mumbai ₹30/kg | Rest of India ₹50/kg
+  const { shipping } = calculateWeightShipping(
+    verifiedItems.map((it) => ({ weight: it.weight, variant: it.variant, quantity: it.quantity })),
+    location?.state,
+    location?.city
+  );
 
-  // Determine shipping threshold from settings
-  const settingsRows = await db.setting.findMany();
-  const settingsMap: Record<string, string> = {};
-  for (const r of settingsRows) settingsMap[r.key] = r.value;
-
-  const threshold = Number(settingsMap.freeShippingThreshold || 499);
-  const baseShippingFee = Number(settingsMap.shippingFee || 49);
-  const shipping = subtotal >= threshold ? 0 : baseShippingFee;
-
-  const total = Math.max(0, subtotal - discount + shipping);
+  const total = Math.max(0, subtotal + shipping);
 
   return {
     verifiedItems,

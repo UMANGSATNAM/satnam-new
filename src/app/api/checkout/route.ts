@@ -24,12 +24,12 @@ export async function POST(req: NextRequest) {
     const { action } = body;
 
     if (action === "create-order") {
-      const { items, couponCode, customerName, email } = body;
+      const { items, couponCode, customerName, email, state, city } = body;
       
       let verifiedAmount = 0;
       if (items && Array.isArray(items) && items.length > 0) {
         try {
-          const verifiedTotals = await calculateVerifiedOrderTotals(items, couponCode);
+          const verifiedTotals = await calculateVerifiedOrderTotals(items, couponCode, { state, city });
           verifiedAmount = verifiedTotals.total;
         } catch {
           verifiedAmount = Number(body.amount) || 0;
@@ -95,7 +95,10 @@ export async function POST(req: NextRequest) {
       let verifiedItems = [];
 
       try {
-        const verifiedTotals = await calculateVerifiedOrderTotals(items, couponCode);
+        const verifiedTotals = await calculateVerifiedOrderTotals(items, couponCode, {
+          state: customer.state,
+          city: customer.city,
+        });
         verifiedSubtotal = verifiedTotals.subtotal;
         verifiedDiscount = verifiedTotals.discount;
         verifiedShipping = verifiedTotals.shipping;

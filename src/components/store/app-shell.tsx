@@ -5,6 +5,7 @@ import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
 import { CartDrawer } from "@/components/shared/cart-drawer";
 import { WhatsAppWidget } from "@/components/shared/whatsapp-widget";
+import { MobileBottomNav } from "@/components/shared/mobile-bottom-nav";
 import { Home } from "@/components/store/home";
 import { ProductsList } from "@/components/store/products-list";
 import { ProductDetail } from "@/components/store/product-detail";
@@ -26,7 +27,6 @@ import { AdminApp } from "@/components/admin/admin-app";
 import { useRouter } from "@/lib/router";
 import type { Product, Category, Settings } from "@/lib/types";
 import type { StorefrontData } from "@/lib/storefront-types";
-import { OfferPopup } from "@/components/store/offer-popup";
 
 interface AppShellProps {
   products: Product[];
@@ -124,13 +124,13 @@ export function AppShell({ products, categories, settings, storefront }: AppShel
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       {showHeaderFooter && <Header categories={categories} settings={settings} homeConfig={storefront.config} />}
-      <main className="flex-1">{content}</main>
+      <main className="flex-1 pb-16 sm:pb-0">{content}</main>
       {showHeaderFooter && <Footer categories={categories} settings={settings} logoUrl={storefront.config.logoUrl} />}
       <CartDrawer freeShippingThreshold={settings.freeShippingThreshold} />
       {showHeaderFooter && <WhatsAppWidget settings={settings} />}
-      {showHeaderFooter && <OfferPopup banners={storefront.banners} config={storefront.config} />}
+      {showHeaderFooter && <MobileBottomNav settings={settings} />}
     </div>
   );
 }

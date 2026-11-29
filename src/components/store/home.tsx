@@ -157,7 +157,7 @@ function TrustStrip({ freeShip }: { freeShip: number }) {
     { icon: Leaf, title: "No Added Colour", sub: "No preservatives" },
     { icon: Flame, title: "Traditionally Roasted", sub: "The way we have since 1992" },
     { icon: ShieldCheck, title: "Export Quality", sub: "High-protein sing & chana" },
-    { icon: Truck, title: `Free Shipping ₹${freeShip}+`, sub: "Pan-India delivery" },
+    { icon: Truck, title: "Fast Delivery", sub: "Gujarat ₹20/kg • Mumbai ₹30/kg" },
     { icon: BadgeIndianRupee, title: "Cash on Delivery", sub: "Pay when it arrives" },
   ];
   return (
@@ -384,22 +384,22 @@ function Rail({ children, arrows = true }: { children: React.ReactNode; arrows?:
         {children}
       </div>
       {arrows && (
-      <>
-      <button
-        onClick={() => scroll(-1)}
-        className="absolute -left-4 top-[38%] hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-muted md:flex"
-        aria-label="Scroll left"
-      >
-        <ChevronLeft size={18} />
-      </button>
-      <button
-        onClick={() => scroll(1)}
-        className="absolute -right-4 top-[38%] hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-muted md:flex"
-        aria-label="Scroll right"
-      >
-        <ChevronRight size={18} />
-      </button>
-      </>
+        <>
+          <button
+            onClick={() => scroll(-1)}
+            className="absolute -left-4 top-[38%] hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-muted md:flex"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            onClick={() => scroll(1)}
+            className="absolute -right-4 top-[38%] hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-muted md:flex"
+            aria-label="Scroll right"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </>
       )}
     </div>
   );

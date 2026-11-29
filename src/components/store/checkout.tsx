@@ -24,6 +24,7 @@ import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
 import { formatINR } from "@/lib/utils";
+import { calculateWeightShipping } from "@/lib/shipping";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -58,9 +59,9 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
   }, [closeCart]);
 
   const sub = subtotal();
-  const discount = couponDiscount;
-  const shipping = sub - discount >= freeShippingThreshold || sub === 0 ? 0 : shippingFee;
-  const total = Math.max(0, sub - discount + shipping);
+  const weightCalc = calculateWeightShipping(items, form.state, form.city);
+  const shipping = weightCalc.shipping;
+  const total = Math.max(0, sub + shipping);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -105,6 +106,9 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
           body: JSON.stringify({
             action: "create-order",
             amount: total,
+            items,
+            state: form.state,
+            city: form.city,
             customerName: form.customerName,
             email: form.email,
           }),
@@ -462,18 +466,19 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="font-semibold">{formatINR(sub)}</span>
               </div>
-              {discount > 0 && (
-                <div className="flex justify-between text-primary">
-                  <span className="flex items-center gap-1">
-                    <Tag size={12} /> Discount {couponCode && `(${couponCode})`}
-                  </span>
-                  <span className="font-semibold">-{formatINR(discount)}</span>
-                </div>
-              )}
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Shipping</span>
-                <span className="font-semibold">{shipping === 0 ? "FREE" : formatINR(shipping)}</span>
+                <span className="text-muted-foreground">Total Weight</span>
+                <span className="font-medium">{weightCalc.totalKg} kg ({weightCalc.billedKg} kg slab)</span>
               </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">
+                  Delivery ({weightCalc.zoneLabel} • ₹{weightCalc.ratePerKg}/kg)
+                </span>
+                <span className="font-semibold">{formatINR(shipping)}</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                Gujarat ₹20/kg • Mumbai ₹30/kg • Rest of India ₹50/kg
+              </p>
               <Separator className="my-2" />
               <div className="flex justify-between text-base">
                 <span className="font-bold">Total</span>

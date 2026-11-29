@@ -95,6 +95,7 @@ import { toast } from "sonner";
 import type { Product, Order, Category, Coupon, Settings } from "@/lib/types";
 import { StarRating } from "@/components/shared/star-rating";
 import { BannersView, HomepageView, CategoriesManager } from "@/components/admin/storefront-admin";
+import { EmailCampaignsView } from "@/components/admin/email-campaigns-view";
 
 type AdminTab =
   | "dashboard"
@@ -107,6 +108,7 @@ type AdminTab =
   | "coupons"
   | "messages"
   | "subscribers"
+  | "emails"
   | "integrations"
   | "settings";
 
@@ -152,6 +154,7 @@ export function AdminApp({ settings: initialSettings }: { settings: Settings }) 
     { id: "coupons", label: "Coupons", icon: Tag },
     { id: "messages", label: "Inquiries", icon: MessageSquare, badge: unreadMsgCount },
     { id: "subscribers", label: "Subscribers", icon: MailCheck },
+    { id: "emails", label: "Email Campaigns", icon: Send },
     { id: "integrations", label: "Integrations", icon: Zap },
     { id: "settings", label: "Settings", icon: SettingsIcon },
   ];
@@ -259,6 +262,7 @@ export function AdminApp({ settings: initialSettings }: { settings: Settings }) 
         {tab === "coupons" && <CouponsView />}
         {tab === "messages" && <MessagesView onUnreadChange={setUnreadMsgCount} />}
         {tab === "subscribers" && <SubscribersView />}
+        {tab === "emails" && <EmailCampaignsView />}
         {tab === "integrations" && <IntegrationsView initialSettings={initialSettings} />}
         {tab === "settings" && <SettingsView initialSettings={initialSettings} />}
       </main>

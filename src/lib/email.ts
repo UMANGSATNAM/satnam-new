@@ -70,33 +70,56 @@ function orderItemsHtml(order: Order): string {
 }
 
 function baseTemplate(title: string, content: string, brandName: string, tagline: string) {
-  return `
-  <!DOCTYPE html>
-  <html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${title}</title>
-  </head>
-  <body style="margin:0;padding:0;background:#f5f3ee;font-family:'Segoe UI',Arial,sans-serif;">
-    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
-      <!-- Header -->
-      <div style="background:linear-gradient(135deg,#2d6a4f 0%,#1b4332 100%);padding:24px 32px;text-align:center;">
-        <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;letter-spacing:0.5px;">${brandName}</h1>
-        <p style="margin:4px 0 0;color:#d8f3dc;font-size:13px;letter-spacing:1px;text-transform:uppercase;">${tagline}</p>
-      </div>
-      <!-- Content -->
-      <div style="padding:32px;">
-        ${content}
-      </div>
-      <!-- Footer -->
-      <div style="background:#f9f7f2;padding:20px 32px;border-top:1px solid #eee;text-align:center;">
-        <p style="margin:0;color:#888;font-size:12px;">© ${new Date().getFullYear()} ${brandName}. All rights reserved.</p>
-        <p style="margin:6px 0 0;color:#aaa;font-size:11px;">This is an automated email. Please do not reply.</p>
-      </div>
-    </div>
-  </body>
-  </html>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f1ea;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f1ea;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e7e1d4;box-shadow:0 6px 24px rgba(15,45,30,0.06);">
+          <!-- Gold top accent -->
+          <tr>
+            <td style="height:4px;background:linear-gradient(90deg,#0f6b43,#d9a441,#0f6b43);font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background:linear-gradient(135deg,#0f6b43 0%,#0b4a2e 100%);padding:28px 24px;">
+              <div style="display:inline-block;padding:4px 12px;border-radius:999px;background-color:rgba(255,255,255,0.14);color:#ffe08a;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px;">
+                Est. 1992 • Unjha, Gujarat
+              </div>
+              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:800;letter-spacing:0.3px;">${brandName}</h1>
+              <p style="margin:6px 0 0;color:#d8f3dc;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;">${tagline}</p>
+            </td>
+          </tr>
+          <!-- Body -->
+          <tr>
+            <td style="padding:28px 28px 24px;color:#232a25;">
+              ${content}
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="background-color:#f9f7f2;padding:20px 24px;border-top:1px solid #ebe5d8;">
+              <p style="margin:0;color:#1f2a24;font-size:12px;font-weight:700;">SATNAM TRADERS — ${brandName}</p>
+              <p style="margin:4px 0 0;color:#666;font-size:11px;line-height:1.5;">
+                Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170<br>
+                📞 +91 88498 66193 | +91 81559 92672 &nbsp;•&nbsp; ✉️ info@satnamsingchana.in<br>
+                🌐 <a href="https://www.satnamsingchana.in" style="color:#0f6b43;text-decoration:none;font-weight:600;">www.satnamsingchana.in</a>
+              </p>
+              <p style="margin:10px 0 0;color:#999;font-size:10px;">© ${new Date().getFullYear()} ${brandName}. All rights reserved.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 export async function sendOrderConfirmationEmail(order: Order): Promise<boolean> {
@@ -312,6 +335,55 @@ export async function sendNewsletterNotification(subscriberEmail: string): Promi
     console.error("[email] Failed newsletter signup alert:", e);
     return false;
   }
+}
+
+export async function sendPromotionalEmail(params: {
+  recipients: string[];
+  subject: string;
+  heading: string;
+  bodyText: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+}): Promise<{ ok: boolean; sent: number; failed: number; error?: string }> {
+  const t = await getTransporter();
+  if (!t) {
+    return { ok: false, sent: 0, failed: params.recipients.length, error: "SMTP not configured. Save your Hostinger mailbox password in Admin Settings." };
+  }
+  const settings = await getSettings();
+  const safeBody = params.bodyText
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 14px;color:#3d443f;font-size:14px;line-height:1.7;">${p.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  const ctaHtml =
+    params.ctaLabel && params.ctaUrl
+      ? `<div style="margin:24px 0 8px;text-align:center;">
+          <a href="${params.ctaUrl}" style="display:inline-block;background:linear-gradient(135deg,#0f6b43,#0b4a2e);color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 28px;border-radius:999px;">
+            ${params.ctaLabel} →
+          </a>
+        </div>`
+      : "";
+
+  const content = `
+    <h2 style="margin:0 0 12px;color:#142119;font-size:22px;font-weight:800;line-height:1.25;">${params.heading}</h2>
+    <div style="height:3px;width:48px;background-color:#d9a441;border-radius:99px;margin-bottom:18px;"></div>
+    ${safeBody}
+    ${ctaHtml}
+  `;
+  const html = baseTemplate(params.subject, content, settings.brandName, settings.tagline);
+  const from = `"${settings.brandName}" <${settings.gmailUser || process.env.GMAIL_USER}>`;
+
+  let sent = 0;
+  let failed = 0;
+  for (const to of params.recipients) {
+    try {
+      await t.sendMail({ from, to, subject: params.subject, html });
+      sent++;
+    } catch (e) {
+      console.error("[email] Promo send failed for", to, e);
+      failed++;
+    }
+  }
+  return { ok: sent > 0, sent, failed };
 }
 
 /**

@@ -79,7 +79,7 @@ export function Footer({ categories, settings, logoUrl }: FooterProps) {
       <div className="border-b border-border/60 bg-muted/30">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 md:grid-cols-4">
           {[
-            { icon: Truck, title: "Free Shipping", desc: `On orders above ₹${settings.freeShippingThreshold}` },
+            { icon: Truck, title: "Fast Pan-India Delivery", desc: "Gujarat ₹20/kg • Mumbai ₹30/kg • Other ₹50/kg" },
             { icon: ShieldCheck, title: "100% Safe Payments", desc: "Razorpay & UPI Protected" },
             { icon: RefreshCw, title: "7-Day Quality Guarantee", desc: "Hassle-free replacement" },
             { icon: Headphones, title: "Direct WhatsApp Support", desc: "Mon-Sat 9 AM - 7 PM" },

@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
   // Never trust prices/totals/status sent by the browser — recalculate everything from the database.
   let verified;
   try {
-    verified = await calculateVerifiedOrderTotals(items, couponCode);
+    verified = await calculateVerifiedOrderTotals(items, couponCode, { state, city });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message || "Invalid cart" }, { status: 400 });
   }
