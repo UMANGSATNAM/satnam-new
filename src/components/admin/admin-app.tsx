@@ -2066,12 +2066,12 @@ function IntegrationsView({ initialSettings }: { initialSettings: Settings }) {
               </div>
               <div>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  Email Service (Gmail SMTP)
+                  Email Service (Hostinger / Gmail SMTP)
                   <Badge variant={emailConfigured ? "default" : "secondary"} className="text-[10px]">
                     {emailConfigured ? "● Active" : "● Inactive"}
                   </Badge>
                 </CardTitle>
-                <p className="text-xs text-muted-foreground">Order confirmations & admin notifications</p>
+                <p className="text-xs text-muted-foreground">Order confirmations, signups & admin alerts</p>
               </div>
             </div>
             <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
@@ -2083,25 +2083,24 @@ function IntegrationsView({ initialSettings }: { initialSettings: Settings }) {
         <CardContent className="space-y-4 pt-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label className="flex items-center gap-1.5 text-xs"><Mail size={12} /> Gmail Address <span className="text-destructive">*</span></Label>
+              <Label className="flex items-center gap-1.5 text-xs"><Mail size={12} /> Sender Email (Hostinger / Gmail) <span className="text-destructive">*</span></Label>
               <Input
                 type="email"
                 value={settings.gmailUser}
                 onChange={(e) => update("gmailUser", e.target.value)}
-                placeholder="yourstore@gmail.com"
+                placeholder="info@satnamsingchana.in"
                 className="mt-1 text-xs"
               />
             </div>
             <div>
-              <Label className="flex items-center gap-1.5 text-xs"><Lock size={12} /> App Password (16-char) <span className="text-destructive">*</span></Label>
+              <Label className="flex items-center gap-1.5 text-xs"><Lock size={12} /> Mailbox / App Password <span className="text-destructive">*</span></Label>
               <div className="relative mt-1">
                 <Input
                   type={showEmailPass ? "text" : "password"}
                   value={settings.gmailAppPassword}
                   onChange={(e) => update("gmailAppPassword", e.target.value)}
-                  placeholder="16-character app password"
+                  placeholder="Hostinger mailbox password"
                   className="pr-9 font-mono text-xs"
-                  maxLength={16}
                 />
                 <button
                   type="button"
@@ -2115,12 +2114,12 @@ function IntegrationsView({ initialSettings }: { initialSettings: Settings }) {
           </div>
 
           <div>
-            <Label className="text-xs">Store Notification Email (where new order alerts go)</Label>
+            <Label className="text-xs">Alert Emails (comma-separated for multiple)</Label>
             <Input
-              type="email"
+              type="text"
               value={settings.storeNotifyEmail}
               onChange={(e) => update("storeNotifyEmail", e.target.value)}
-              placeholder="orders@yourstore.com"
+              placeholder="umangptl11@gmail.com, prathamsatnam01@gmail.com"
               className="mt-1 text-xs"
             />
           </div>

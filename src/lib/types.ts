@@ -177,9 +177,9 @@ export const DEFAULT_SETTINGS: Settings = {
   paymentEnabled: true,
   codEnabled: true,
   upiId: "",
-  gmailUser: "",
+  gmailUser: "info@satnamsingchana.in",
   gmailAppPassword: "",
-  storeNotifyEmail: "",
+  storeNotifyEmail: "umangptl11@gmail.com, prathamsatnam01@gmail.com",
   emailEnabled: true,
 };
 

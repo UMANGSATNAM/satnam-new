@@ -20,14 +20,24 @@ async function getTransporter(): Promise<nodemailer.Transporter | null> {
   if (isPlaceholder(user) || isPlaceholder(pass)) {
     return null;
   }
-  const cacheKey = `${user}:${pass}`;
+  const isGmail = user.toLowerCase().endsWith("@gmail.com");
+  const smtpHost = process.env.SMTP_HOST || "smtp.hostinger.com";
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const cacheKey = `${user}:${pass}:${isGmail ? "gmail" : smtpHost}:${smtpPort}`;
   if (cachedTransporter && cachedTransporter.key === cacheKey) {
     return cachedTransporter.transporter;
   }
-  const t = nodemailer.createTransport({
-    service: "gmail",
-    auth: { user, pass },
-  });
+  const t = isGmail
+    ? nodemailer.createTransport({
+        service: "gmail",
+        auth: { user, pass },
+      })
+    : nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: { user, pass },
+      });
   cachedTransporter = { key: cacheKey, transporter: t };
   return t;
 }
@@ -275,8 +285,37 @@ export async function sendContactEmail(name: string, email: string, phone: strin
   }
 }
 
+export async function sendNewsletterNotification(subscriberEmail: string): Promise<boolean> {
+  const t = await getTransporter();
+  if (!t) return false;
+  const settings = await getSettings();
+  const target = settings.storeNotifyEmail || process.env.STORE_NOTIFY_EMAIL;
+  if (!target) return false;
+  const content = `
+    <h2 style="margin:0 0 8px;color:#1a1a1a;">🆕 New Newsletter / Offer Signup</h2>
+    <p style="margin:0 0 16px;color:#555;">A new visitor has signed up on your store:</p>
+    <div style="background:#f9f7f2;border-radius:8px;padding:16px;color:#1a1a1a;font-size:15px;">
+      ✉️ <strong>${subscriberEmail}</strong>
+    </div>
+    <p style="margin:16px 0 0;color:#888;font-size:12px;">Signed up at: ${new Date().toLocaleString("en-IN")}</p>
+  `;
+  const html = baseTemplate("New Signup Alert", content, settings.brandName, settings.tagline);
+  try {
+    await t.sendMail({
+      from: `"${settings.brandName}" <${settings.gmailUser || process.env.GMAIL_USER}>`,
+      to: target,
+      subject: `🆕 New Signup: ${subscriberEmail} | ${settings.brandName}`,
+      html,
+    });
+    return true;
+  } catch (e) {
+    console.error("[email] Failed newsletter signup alert:", e);
+    return false;
+  }
+}
+
 /**
- * Send a test email to verify the Gmail SMTP configuration.
+ * Send a test email to verify the SMTP configuration.
  * Returns { ok, message }.
  */
 export async function sendTestEmail(toEmail?: string): Promise<{ ok: boolean; message: string }> {
