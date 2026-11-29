@@ -1943,14 +1943,17 @@ function IntegrationsView({ initialSettings }: { initialSettings: Settings }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "test-email",
-          gmailUser: settings.gmailUser,
-          gmailAppPassword: settings.gmailAppPassword,
-          storeNotifyEmail: settings.storeNotifyEmail,
+          settings: {
+            gmailUser: settings.gmailUser,
+            gmailAppPassword: settings.gmailAppPassword,
+            storeNotifyEmail: settings.storeNotifyEmail,
+            emailEnabled: settings.emailEnabled,
+          },
         }),
       });
       const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Test email failed");
+      if (!res.ok || (!data.ok && !data.success)) {
+        throw new Error(data.message || data.error || "Test email failed");
       }
       toast.success(data.message || "📧 Test email sent successfully! Check your inbox.");
     } catch (e) {

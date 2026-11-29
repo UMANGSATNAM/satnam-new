@@ -101,7 +101,11 @@ export async function POST(req: NextRequest) {
       }
     }
     const result = await sendTestEmail(body.toEmail);
-    return NextResponse.json(result);
+    return NextResponse.json({
+      ...result,
+      success: result.ok,
+      error: result.ok ? undefined : result.message,
+    });
   }
 
   if (action === "test-razorpay") {
