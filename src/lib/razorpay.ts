@@ -9,6 +9,10 @@ function isPlaceholderKey(v: string) {
   return !v || v.includes("1234567890abcdef") || v.includes("xxxx") || v.includes("your-");
 }
 
+function isValidRazorpayKeyId(v: string) {
+  return !isPlaceholderKey(v) && /^rzp_(live|test)_[A-Za-z0-9]+$/.test(v.trim());
+}
+
 /**
  * Build a Razorpay instance from the DB-stored settings (with env fallback).
  * Returns null if keys are not configured.
@@ -17,7 +21,7 @@ export async function getRazorpay(): Promise<Razorpay | null> {
   const settings = await getSettings();
   const keyId = settings.razorpayKeyId;
   const keySecret = settings.razorpayKeySecret;
-  if (isPlaceholderKey(keyId) || isPlaceholderKey(keySecret)) {
+  if (!isValidRazorpayKeyId(keyId) || isPlaceholderKey(keySecret)) {
     return null;
   }
   const cacheKey = `${keyId}:${keySecret}`;
@@ -32,7 +36,7 @@ export async function getRazorpay(): Promise<Razorpay | null> {
 /** Check whether Razorpay is fully configured (DB or env). */
 export async function isRazorpayConfigured(): Promise<boolean> {
   const settings = await getSettings();
-  return !isPlaceholderKey(settings.razorpayKeyId) && !isPlaceholderKey(settings.razorpayKeySecret);
+  return isValidRazorpayKeyId(settings.razorpayKeyId) && !isPlaceholderKey(settings.razorpayKeySecret);
 }
 
 export async function createRazorpayOrder(amount: number, receipt: string, notes?: Record<string, string>) {

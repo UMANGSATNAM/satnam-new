@@ -57,11 +57,19 @@ export async function POST(req: NextRequest) {
       }
 
       const receipt = generateOrderNumber();
-      const order = await createRazorpayOrder(verifiedAmount, receipt, {
-        customer_name: sanitizeText(customerName),
-        email: sanitizeText(email),
-      });
-      return NextResponse.json(order);
+      try {
+        const order = await createRazorpayOrder(verifiedAmount, receipt, {
+          customer_name: sanitizeText(customerName),
+          email: sanitizeText(email),
+        });
+        return NextResponse.json(order);
+      } catch (rzpErr) {
+        console.error("[checkout] Razorpay order creation failed:", rzpErr);
+        return NextResponse.json(
+          { error: "Online payment gateway error. Please check Razorpay keys in Admin or choose Cash on Delivery." },
+          { status: 502 }
+        );
+      }
     }
 
     if (action === "verify-and-save") {
