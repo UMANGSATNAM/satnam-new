@@ -123,7 +123,7 @@ export function DistributorPage({ settings }: DistributorPageProps) {
   };
 
   const openWhatsApp = () => {
-    const num = (settings.whatsappNumber || settings.phone || "918849866193").replace(/\D/g, "");
+    const num = (settings.phone || "918849866193").replace(/\D/g, "");
     const text = encodeURIComponent(
       `Namaste Satnam Team! Main distribution / dealership ke liye apply karna chahta hoon.\nName: ${form.name || "-"}\nFirm: ${form.firmName || "-"}\nCity/State: ${form.cityState || "-"}\nType: ${form.partnerType}`
     );

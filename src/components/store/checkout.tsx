@@ -59,6 +59,7 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
   }, [closeCart]);
 
   const sub = subtotal();
+  const discount = 0;
   const weightCalc = calculateWeightShipping(items, form.state, form.city);
   const shipping = weightCalc.shipping;
   const total = Math.max(0, sub + shipping);
