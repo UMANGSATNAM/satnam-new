@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
 import { formatINR } from "@/lib/utils";
+import { calculateWeightShipping } from "@/lib/shipping";
 import { useState } from "react";
 import { toast } from "sonner";
 import { WhatsAppOrderModal } from "@/components/shared/whatsapp-order-modal";
