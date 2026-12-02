@@ -198,19 +198,19 @@ function CategoryTiles({
     c.image || products.find((p) => p.categoryId === c.id)?.images?.[0] || "/products/satnam/khari-sing.webp";
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-14">
+    <section className="mx-auto w-full max-w-7xl px-3 py-8 sm:px-6 md:py-14">
       <SectionTitle title={title} />
       <div
         className={cn(
-          "no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-auto sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0",
-          categories.length >= 5 ? "lg:grid-cols-5" : categories.length === 4 ? "lg:grid-cols-4" : "lg:max-w-4xl"
+          "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4",
+          categories.length >= 5 ? "lg:grid-cols-5" : categories.length === 4 ? "lg:grid-cols-4" : "lg:max-w-4xl lg:mx-auto"
         )}
       >
         {categories.map((c, i) => (
           <button
             key={c.id}
             onClick={() => navigate(`/category/${c.slug}`)}
-            className="group flex w-[46%] shrink-0 snap-start flex-col items-center gap-3 text-center sm:w-auto"
+            className="group flex flex-col items-center gap-2 text-center sm:gap-3"
           >
             <div
               className="relative aspect-[1/0.95] w-full overflow-hidden rounded-xl"
@@ -491,7 +491,7 @@ function Bestsellers({ products, title }: { products: Product[]; title: string }
 
 function SectionTitle({ title }: { title: string }) {
   return (
-    <h2 className="mb-7 text-center font-display text-3xl font-bold text-[#1f3b4d] sm:text-[2.6rem]">{title}</h2>
+    <h2 className="mb-5 text-center font-display text-2xl font-bold text-[#1f3b4d] sm:mb-7 sm:text-[2.6rem]">{title}</h2>
   );
 }
 

@@ -154,16 +154,16 @@ export function ProductCard({ product, className, compact = false }: ProductCard
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
+      <div className="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-3">
         {product.category && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/70">
+          <span className="text-[9px] font-semibold uppercase tracking-wider text-primary/70 sm:text-[10px]">
             {product.category.name}
           </span>
         )}
         <h3
           className={cn(
             "line-clamp-2 font-semibold leading-snug text-foreground transition-colors group-hover:text-primary",
-            compact ? "text-sm" : "text-sm sm:text-[0.92rem]"
+            compact ? "text-xs sm:text-sm" : "text-[13px] sm:text-[0.92rem]"
           )}
         >
           {product.name}

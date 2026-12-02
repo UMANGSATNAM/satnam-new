@@ -241,13 +241,13 @@ export function BannerView({
           className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rotate-180"
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-8 sm:px-8 md:grid-cols-[1.15fr_0.95fr] md:py-16 lg:min-h-[540px] lg:gap-12">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-5 px-4 pb-12 pt-5 sm:gap-8 sm:px-8 md:grid-cols-[1.15fr_0.95fr] md:py-16 lg:min-h-[540px] lg:gap-12">
           {/* Left: Editorial copy & CTAs */}
-          <div className={cn("relative z-10 flex flex-col gap-4 sm:gap-5", textColor)}>
+          <div className={cn("relative z-10 flex flex-col gap-3 sm:gap-5", textColor)}>
             <div className="flex flex-wrap items-center gap-2">
               {banner.eyebrow && (
                 <span
-                  className="inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] backdrop-blur-sm sm:text-xs"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur-sm sm:px-3.5 sm:py-1 sm:text-xs"
                   style={{
                     backgroundColor: light ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.72)",
                     borderColor: light ? "rgba(255,255,255,0.22)" : `${accent}33`,
@@ -270,17 +270,17 @@ export function BannerView({
 
             <Title
               banner={banner}
-              className="font-display text-[2.25rem] font-extrabold leading-[1.03] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]"
+              className="font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.75rem]"
             />
 
             {banner.subtitle && (
-              <p className={cn("max-w-lg text-sm leading-relaxed sm:text-lg", subColor)}>
+              <p className={cn("max-w-lg text-xs leading-relaxed sm:text-lg", subColor)}>
                 {banner.subtitle}
               </p>
             )}
 
             {/* CTA Cluster */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5 sm:gap-3 sm:pt-1">
               {cta}
               {!preview && (
                 <button
@@ -290,7 +290,7 @@ export function BannerView({
                     navigate("/products");
                   }}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all hover:scale-[1.02] sm:py-3",
+                    "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all hover:scale-[1.02] sm:px-5 sm:py-3 sm:text-sm",
                     light
                       ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
                       : "border-[#1f2a24]/20 bg-white/75 text-[#1f2a24] hover:bg-white"
@@ -305,21 +305,21 @@ export function BannerView({
             {/* Brand credibility metrics bar */}
             <div
               className={cn(
-                "mt-2 grid max-w-md grid-cols-3 gap-3 border-t pt-4",
+                "mt-1 grid max-w-md grid-cols-3 gap-2 border-t pt-3 sm:mt-2 sm:gap-3 sm:pt-4",
                 light ? "border-white/15" : "border-black/10"
               )}
             >
               <div>
-                <div className="font-display text-lg font-extrabold sm:text-xl">32+ Yrs</div>
-                <div className={cn("text-[11px] font-medium", subColor)}>Roasting Legacy</div>
+                <div className="font-display text-base font-extrabold sm:text-xl">32+ Yrs</div>
+                <div className={cn("text-[10px] font-medium sm:text-[11px]", subColor)}>Roasting Legacy</div>
               </div>
               <div>
-                <div className="font-display text-lg font-extrabold sm:text-xl">100%</div>
-                <div className={cn("text-[11px] font-medium", subColor)}>No Added Colour</div>
+                <div className="font-display text-base font-extrabold sm:text-xl">100%</div>
+                <div className={cn("text-[10px] font-medium sm:text-[11px]", subColor)}>No Added Colour</div>
               </div>
               <div>
-                <div className="font-display text-lg font-extrabold sm:text-xl">Export</div>
-                <div className={cn("text-[11px] font-medium", subColor)}>Grade Quality</div>
+                <div className="font-display text-base font-extrabold sm:text-xl">Export</div>
+                <div className={cn("text-[10px] font-medium sm:text-[11px]", subColor)}>Grade Quality</div>
               </div>
             </div>
           </div>
@@ -328,7 +328,7 @@ export function BannerView({
           <div className="relative flex items-center justify-center md:justify-end">
             {/* Concentric halo & warm spotlight behind pack */}
             <div
-              className="pointer-events-none absolute h-[290px] w-[290px] rounded-full border sm:h-[380px] sm:w-[380px] lg:h-[430px] lg:w-[430px]"
+              className="pointer-events-none absolute h-[210px] w-[210px] rounded-full border sm:h-[380px] sm:w-[380px] lg:h-[430px] lg:w-[430px]"
               style={{
                 borderColor: light ? "rgba(255,255,255,0.14)" : "rgba(15,107,67,0.12)",
                 background: light
@@ -337,7 +337,7 @@ export function BannerView({
               }}
             />
             <div
-              className="pointer-events-none absolute h-[220px] w-[220px] rounded-full border border-dashed sm:h-[290px] sm:w-[290px] lg:h-[330px] lg:w-[330px]"
+              className="pointer-events-none absolute h-[160px] w-[160px] rounded-full border border-dashed sm:h-[290px] sm:w-[290px] lg:h-[330px] lg:w-[330px]"
               style={{
                 borderColor: light ? "rgba(255,224,138,0.25)" : `${accent}26`,
               }}
@@ -345,7 +345,7 @@ export function BannerView({
 
             {/* Floating studio pack shot */}
             {banner.image && (
-              <div className="relative z-10 aspect-square w-[74%] max-w-[440px] transition-transform duration-700 ease-out [filter:drop-shadow(0_28px_36px_rgba(0,0,0,0.28))] group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[85%]">
+              <div className="relative z-10 aspect-square w-[58%] max-w-[230px] transition-transform duration-700 ease-out [filter:drop-shadow(0_24px_30px_rgba(0,0,0,0.26))] group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[85%] sm:max-w-[440px]">
                 <SmartImg
                   src={banner.image}
                   alt={banner.title}
@@ -383,7 +383,7 @@ export function BannerView({
       <div
         onClick={onClick}
         className={cn(
-          "group relative grid h-full min-h-[220px] grid-cols-[1.25fr_1fr] items-center gap-3 overflow-hidden rounded-2xl p-5 sm:min-h-[300px] sm:p-8",
+          "group relative grid h-full min-h-[180px] grid-cols-[1.15fr_0.85fr] items-center gap-2 overflow-hidden rounded-2xl p-4 sm:min-h-[300px] sm:grid-cols-[1.25fr_1fr] sm:gap-3 sm:p-8",
           !preview && banner.ctaLink && "cursor-pointer"
         )}
         style={{ backgroundColor: banner.bgColor || "#d9b44a" }}

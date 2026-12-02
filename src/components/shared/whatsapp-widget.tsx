@@ -11,7 +11,7 @@ export function WhatsAppWidget({ settings }: { settings: Settings }) {
   const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div className="fixed bottom-6 right-6 z-40 hidden sm:flex items-center group">
       <div className="mr-3 hidden rounded-xl bg-foreground px-3 py-1.5 text-xs font-semibold text-background shadow-lg transition-all group-hover:block animate-in fade-in slide-in-from-right-2">
         Chat with us on WhatsApp 👋
       </div>

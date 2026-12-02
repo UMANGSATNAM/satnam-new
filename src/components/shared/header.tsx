@@ -138,7 +138,7 @@ export function Header({ categories, settings, homeConfig }: HeaderProps) {
     <header className="sticky top-0 z-40 w-full">
       {/* Announcement bar */}
       <div className="bg-brand-gradient text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-3 py-1.5 text-[11px] sm:px-6 sm:text-xs">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-3 py-1.5 text-[11px] sm:justify-between sm:px-6 sm:text-xs">
           <div className="flex items-center gap-1.5 font-medium">
             <span key={annIdx} className="line-clamp-1 animate-in fade-in slide-in-from-bottom-1 duration-500">
               {announcements[annIdx % announcements.length]}
@@ -180,7 +180,7 @@ export function Header({ categories, settings, homeConfig }: HeaderProps) {
           >
             {logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoUrl} alt={settings.brandName} className="h-12 w-auto max-w-[200px] object-contain drop-shadow-sm sm:h-14" />
+              <img src={logoUrl} alt={settings.brandName} className="h-10 w-auto max-w-[150px] object-contain drop-shadow-sm sm:h-14 sm:max-w-[200px]" />
             ) : (
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gradient text-lg shadow-sm">
               🫘
@@ -412,6 +412,22 @@ export function Header({ categories, settings, homeConfig }: HeaderProps) {
         </form>
 
         {/* Nav bar (desktop) */}
+        {/* Mobile Search Bar */}
+        <div className="border-t border-border/50 bg-card/95 px-3 py-2 md:hidden">
+          <form onSubmit={onSearch} className="relative flex items-center">
+            <Search className="absolute left-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search khari sing, chana, pack of 10..."
+              className="h-9 rounded-full border-border bg-muted/40 pl-9 pr-16 text-xs"
+            />
+            <Button type="submit" size="sm" className="absolute right-1 h-7 rounded-full px-3 text-[11px]">
+              Go
+            </Button>
+          </form>
+        </div>
+
         <nav className="hidden border-t border-border/60 bg-card md:block">
           <div className="mx-auto flex max-w-7xl items-center gap-1 px-6">
             <DropdownMenu>
