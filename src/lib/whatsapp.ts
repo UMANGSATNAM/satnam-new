@@ -50,68 +50,68 @@ export function formatWhatsAppOrderMessage(params: WhatsAppOrderParams): string 
   const brand = params.brandName || "Satnam Singh Chana";
   const lines: string[] = [];
 
-  lines.push(`🛍️ *NEW ORDER — ${brand.toUpperCase()}*`);
-  lines.push(`━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`*NEW ORDER — ${brand.toUpperCase()}*`);
+  lines.push(`--------------------------------`);
 
   if (params.orderNumber) {
-    lines.push(`📦 *Order ID:* #${params.orderNumber}`);
+    lines.push(`*Order ID:* #${params.orderNumber}`);
     lines.push(``);
   }
 
   // Customer details if present
   if (params.customerName || params.phone || params.address) {
-    lines.push(`👤 *CUSTOMER DETAILS:*`);
-    if (params.customerName) lines.push(`• *Name:* ${params.customerName}`);
-    if (params.phone) lines.push(`• *Phone:* ${params.phone}`);
+    lines.push(`*CUSTOMER DETAILS:*`);
+    if (params.customerName) lines.push(`- *Name:* ${params.customerName}`);
+    if (params.phone) lines.push(`- *Phone:* ${params.phone}`);
     if (params.address) {
       const fullAddr = [params.address, params.city, params.state, params.pincode]
         .filter(Boolean)
         .join(", ");
-      lines.push(`• *Delivery Address:* ${fullAddr}`);
+      lines.push(`- *Delivery Address:* ${fullAddr}`);
     }
     lines.push(``);
   }
 
   // Items
-  lines.push(`🛒 *ORDERED ITEMS (${params.items.reduce((n, i) => n + i.quantity, 0)} total):*`);
+  lines.push(`*ORDERED ITEMS (${params.items.reduce((n, i) => n + i.quantity, 0)} total):*`);
   params.items.forEach((item, index) => {
     const itemWeight = item.weight || item.variant || "";
     const weightStr = itemWeight ? ` (${itemWeight})` : "";
     const itemTotal = item.total ?? item.price * item.quantity;
     lines.push(`${index + 1}. *${item.name}*${weightStr}`);
-    lines.push(`   ▸ Qty: ${item.quantity} × ₹${item.price} = *₹${itemTotal}*`);
+    lines.push(`   Qty: ${item.quantity} x Rs.${item.price} = *Rs.${itemTotal}*`);
   });
   lines.push(``);
 
   // Price breakdown
-  lines.push(`💰 *BILL SUMMARY:*`);
-  lines.push(`• Subtotal: ₹${params.subtotal}`);
+  lines.push(`*BILL SUMMARY:*`);
+  lines.push(`- Subtotal: Rs.${params.subtotal}`);
   if (params.discount && params.discount > 0) {
-    lines.push(`• Discount${params.couponCode ? ` (${params.couponCode})` : ""}: -₹${params.discount}`);
+    lines.push(`- Discount${params.couponCode ? ` (${params.couponCode})` : ""}: -Rs.${params.discount}`);
   }
-  lines.push(`• Delivery / Shipping: ${params.shipping === 0 || !params.shipping ? "FREE 🚚" : `₹${params.shipping}`}`);
-  lines.push(`━━━━━━━━━━━━━━━━━━━━━`);
-  lines.push(`*✨ GRAND TOTAL: ₹${params.total}*`);
-  lines.push(`━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`- Delivery / Shipping: ${params.shipping === 0 || !params.shipping ? "FREE" : `Rs.${params.shipping}`}`);
+  lines.push(`--------------------------------`);
+  lines.push(`*GRAND TOTAL: Rs.${params.total}*`);
+  lines.push(`--------------------------------`);
 
   if (params.paymentPreference) {
-    lines.push(`💳 *Payment Preference:* ${params.paymentPreference}`);
+    lines.push(`*Payment Preference:* ${params.paymentPreference}`);
   } else {
-    lines.push(`💳 *Payment:* UPI / Cash on Delivery (COD)`);
+    lines.push(`*Payment:* UPI / Cash on Delivery (COD)`);
   }
 
   if (params.notes?.trim()) {
-    lines.push(`📝 *Special Instructions:* ${params.notes.trim()}`);
+    lines.push(`*Special Instructions:* ${params.notes.trim()}`);
   }
 
   if (params.billUrl) {
     lines.push(``);
-    lines.push(`🧾 *BILL (Without GST) & SHIPPING LABEL:*`);
+    lines.push(`*BILL (Without GST) & SHIPPING LABEL:*`);
     lines.push(params.billUrl);
   }
 
   lines.push(``);
-  lines.push(`✅ *Please confirm my order and share estimated dispatch / delivery time. Thank you!* 🙏`);
+  lines.push(`*Please confirm my order and share estimated dispatch / delivery time. Thank you!*`);
 
   return lines.join("\n");
 }

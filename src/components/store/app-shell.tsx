@@ -87,6 +87,7 @@ export function AppShell({ products, categories, settings, storefront }: AppShel
   } else if (segments[0] === "order" && segments[1]) {
     content = <OrderSuccess orderNumber={segments[1]} />;
   } else if (segments[0] === "bill" && segments[1]) {
+    showHeaderFooter = false;
     content = <BillPage orderNumber={segments[1]} settings={settings} />;
   } else if (segments[0] === "wishlist") {
     content = <WishlistPage products={products} />;

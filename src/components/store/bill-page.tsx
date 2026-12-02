@@ -125,7 +125,7 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
                 {settings.address || "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170"}
               </p>
               <p className="text-xs text-neutral-600">
-                Ph: {settings.phone} | +91 81559 92672 • {settings.email}
+                Ph: +91 88498 66193 | +91 81559 92672 • {settings.email}
               </p>
             </div>
             <div className="text-left sm:text-right">
@@ -225,16 +225,16 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
         </div>
       </section>
 
-      {/* Cut line */}
-      <div className="my-6 flex items-center gap-2 text-xs text-muted-foreground">
+      {/* Cut line (hidden in print; Shipping Label prints on Page 2) */}
+      <div className="my-6 flex items-center gap-2 text-xs text-muted-foreground print:hidden">
         <Scissors size={14} />
         <div className="flex-1 border-t-2 border-dashed border-border" />
-        <span className="font-semibold uppercase tracking-wider">Shipping Label (Cut Here)</span>
+        <span className="font-semibold uppercase tracking-wider">Shipping Label (Page 2 on Print)</span>
         <div className="flex-1 border-t-2 border-dashed border-border" />
       </div>
 
-      {/* 2. SHIPPING LABEL */}
-      <section className="rounded-2xl border-2 border-dashed border-black bg-white p-6 text-black shadow-sm print:rounded-none print:shadow-none">
+      {/* 2. SHIPPING LABEL (Always starts on Page 2 when printing) */}
+      <section className="rounded-2xl border-2 border-dashed border-black bg-white p-6 text-black shadow-sm print:mt-0 print:break-before-page print:break-inside-avoid print:rounded-none print:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
           <div className="flex items-center gap-2">
             <Package size={20} />
@@ -281,7 +281,7 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
                 {settings.address || "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170"}
               </p>
               <p className="mt-1.5 text-xs font-bold text-black">
-                Ph: {settings.phone} | +91 81559 92672
+                Ph: +91 88498 66193 | +91 81559 92672
               </p>
             </div>
 

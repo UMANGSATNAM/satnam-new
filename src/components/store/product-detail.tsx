@@ -249,7 +249,7 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain p-4 [filter:drop-shadow(0_16px_24px_rgba(0,0,0,0.16))]"
             />
             {/* Badges */}
             <div className="absolute left-3 top-3 flex flex-col gap-1.5">
