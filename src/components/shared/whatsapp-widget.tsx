@@ -4,8 +4,7 @@ import { MessageCircle } from "lucide-react";
 import type { Settings } from "@/lib/types";
 
 export function WhatsAppWidget({ settings }: { settings: Settings }) {
-  const rawPhone = settings.phone?.replace(/[^0-9]/g, "") || "919876543210";
-  const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+  const phone = "918849866193";
   const message = encodeURIComponent(
     `Hello ${settings.brandName}! I'm visiting your online store and have a query regarding snacks & orders.`
   );

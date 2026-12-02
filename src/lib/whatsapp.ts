@@ -3,12 +3,14 @@
  * Formats phone numbers, order messages, and wa.me URLs for Satnam Singh Chana
  */
 
+export const WHATSAPP_ORDER_NUMBER = "918849866193";
+
 export function cleanWhatsAppPhone(phone?: string): string {
-  if (!phone) return "918849866193";
+  if (!phone) return WHATSAPP_ORDER_NUMBER;
   const digits = phone.replace(/\D/g, "");
   if (digits.length === 10) return `91${digits}`;
   if (digits.length === 12 && digits.startsWith("91")) return digits;
-  return digits || "918849866193";
+  return digits || WHATSAPP_ORDER_NUMBER;
 }
 
 export function buildWhatsAppUrl(phone: string, message: string): string {

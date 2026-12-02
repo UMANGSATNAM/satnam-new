@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { useRouter } from "@/lib/router";
 import { formatINR, formatDate } from "@/lib/utils";
 import { calculateWeightShipping } from "@/lib/shipping";
-import { buildWhatsAppUrl, formatWhatsAppOrderMessage } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, formatWhatsAppOrderMessage, WHATSAPP_ORDER_NUMBER } from "@/lib/whatsapp";
 import type { Order, Settings } from "@/lib/types";
 
 interface BillPageProps {
@@ -89,7 +89,7 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
       billUrl,
       paymentPreference: order.paymentMethod === "COD" ? "Cash on Delivery" : "WhatsApp Order",
     });
-    window.open(buildWhatsAppUrl(settings.phone, msg), "_blank", "noopener,noreferrer");
+    window.open(buildWhatsAppUrl(WHATSAPP_ORDER_NUMBER, msg), "_blank", "noopener,noreferrer");
   };
 
   return (

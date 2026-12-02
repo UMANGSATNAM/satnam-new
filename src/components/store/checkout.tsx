@@ -26,7 +26,7 @@ import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
 import { formatINR } from "@/lib/utils";
 import { calculateWeightShipping } from "@/lib/shipping";
-import { buildWhatsAppUrl, formatWhatsAppOrderMessage } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, formatWhatsAppOrderMessage, WHATSAPP_ORDER_NUMBER } from "@/lib/whatsapp";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -166,7 +166,7 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
           paymentPreference: "WhatsApp Order (UPI / Cash on Delivery)",
         });
 
-        const waUrl = buildWhatsAppUrl(storePhone, msg);
+        const waUrl = buildWhatsAppUrl(WHATSAPP_ORDER_NUMBER, msg);
         window.open(waUrl, "_blank", "noopener,noreferrer");
         clear();
         toast.success(`Order #${order.orderNumber} saved! Redirecting to WhatsApp & Bill...`);

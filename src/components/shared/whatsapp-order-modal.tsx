@@ -35,6 +35,7 @@ import {
   formatWhatsAppOrderMessage,
   formatSingleProductWhatsAppMessage,
   buildWhatsAppUrl,
+  WHATSAPP_ORDER_NUMBER,
   type WhatsAppOrderItem,
 } from "@/lib/whatsapp";
 import { useCart } from "@/lib/cart";
@@ -205,7 +206,7 @@ export function WhatsAppOrderModal({
         paymentPreference: "WhatsApp Order (UPI / Cash on Delivery)",
       });
 
-      const waUrl = buildWhatsAppUrl(settings.phone, message);
+      const waUrl = buildWhatsAppUrl(WHATSAPP_ORDER_NUMBER, message);
 
       // 3. Clear cart if cart order
       if (!singleItem) {

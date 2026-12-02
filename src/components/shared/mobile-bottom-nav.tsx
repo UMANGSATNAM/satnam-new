@@ -13,7 +13,7 @@ import { useRouter } from "@/lib/router";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
 import { WhatsAppOrderModal } from "@/components/shared/whatsapp-order-modal";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, WHATSAPP_ORDER_NUMBER } from "@/lib/whatsapp";
 import type { Settings } from "@/lib/types";
 
 interface MobileBottomNavProps {
@@ -38,8 +38,8 @@ export function MobileBottomNav({ settings }: MobileBottomNavProps) {
     } else {
       // If cart empty, open direct WhatsApp chat
       const url = buildWhatsAppUrl(
-        settings.phone,
-        `Hello ${settings.brandName}! I'm browsing your online store and would like to order fresh roasted snacks. Please share your catalog & pricing! 🫘`
+        WHATSAPP_ORDER_NUMBER,
+        `Hello ${settings.brandName}! I'm browsing your online store and would like to order fresh roasted snacks. Please share your catalog & pricing!`
       );
       window.open(url, "_blank", "noopener,noreferrer");
     }
