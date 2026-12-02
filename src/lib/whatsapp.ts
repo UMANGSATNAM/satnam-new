@@ -106,7 +106,7 @@ export function formatWhatsAppOrderMessage(params: WhatsAppOrderParams): string 
 
   if (params.billUrl) {
     lines.push(``);
-    lines.push(`*BILL (Without GST) & SHIPPING LABEL:*`);
+    lines.push(`*BILL & SHIPPING LABEL:*`);
     lines.push(params.billUrl);
   }
 

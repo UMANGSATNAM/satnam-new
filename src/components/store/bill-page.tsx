@@ -130,7 +130,7 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
             </div>
             <div className="text-left sm:text-right">
               <span className="inline-block rounded-md border border-[#0f6b43] bg-[#0f6b43]/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0f6b43]">
-                Invoice / Bill (Without GST)
+                Invoice / Bill
               </span>
               <p className="mt-2 text-xs text-neutral-600">
                 Bill No: <strong className="text-black">#{order.orderNumber}</strong>
@@ -218,7 +218,7 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
               <span className="font-semibold">{formatINR(order.shipping)}</span>
             </div>
             <div className="flex justify-between border-t-2 border-black pt-2 text-base font-extrabold text-black">
-              <span>Grand Total (Without GST)</span>
+              <span>Grand Total</span>
               <span>{formatINR(order.total)}</span>
             </div>
           </div>
