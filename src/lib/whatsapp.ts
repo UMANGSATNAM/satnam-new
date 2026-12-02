@@ -43,6 +43,7 @@ export interface WhatsAppOrderParams {
   total: number;
   couponCode?: string | null;
   paymentPreference?: string;
+  billUrl?: string;
 }
 
 export function formatWhatsAppOrderMessage(params: WhatsAppOrderParams): string {
@@ -101,6 +102,12 @@ export function formatWhatsAppOrderMessage(params: WhatsAppOrderParams): string 
 
   if (params.notes?.trim()) {
     lines.push(`📝 *Special Instructions:* ${params.notes.trim()}`);
+  }
+
+  if (params.billUrl) {
+    lines.push(``);
+    lines.push(`🧾 *BILL (Without GST) & SHIPPING LABEL:*`);
+    lines.push(params.billUrl);
   }
 
   lines.push(``);

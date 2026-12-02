@@ -15,6 +15,7 @@ import {
   X,
   CreditCard,
   Wallet,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,7 @@ import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
 import { formatINR } from "@/lib/utils";
 import { calculateWeightShipping } from "@/lib/shipping";
+import { buildWhatsAppUrl, formatWhatsAppOrderMessage } from "@/lib/whatsapp";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +37,10 @@ interface CheckoutProps {
   paymentEnabled: boolean;
   codEnabled: boolean;
   upiId: string;
+  storePhone?: string;
 }
 
-export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, paymentEnabled, codEnabled, upiId }: CheckoutProps) {
+export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, paymentEnabled, codEnabled, upiId, storePhone = "+91 88498 66193" }: CheckoutProps) {
   const { items, subtotal, couponCode, couponDiscount, clear, closeCart } = useCart();
   const { navigate } = useRouter();
   const [form, setForm] = useState({
@@ -50,7 +53,7 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
     pincode: "",
     notes: "",
   });
-  const [paymentMethod, setPaymentMethod] = useState<"RAZORPAY" | "COD">(paymentEnabled ? "RAZORPAY" : "COD");
+  const [paymentMethod, setPaymentMethod] = useState<"WHATSAPP" | "RAZORPAY" | "COD">("WHATSAPP");
   const [placing, setPlacing] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -67,7 +70,11 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
   const validate = () => {
     const e: Record<string, string> = {};
     if (!form.customerName.trim()) e.customerName = "Required";
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Valid email required";
+    if (paymentMethod !== "WHATSAPP" && !/^\S+@\S+\.\S+$/.test(form.email)) {
+      e.email = "Valid email required";
+    } else if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email)) {
+      e.email = "Valid email required";
+    }
     if (!/^\d{10}$/.test(form.phone.replace(/\D/g, ""))) e.phone = "10-digit phone required";
     if (!form.address.trim()) e.address = "Required";
     if (!form.city.trim()) e.city = "Required";
@@ -99,7 +106,72 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
 
     setPlacing(true);
     try {
-      if (paymentMethod === "RAZORPAY" && razorpayKeyId) {
+      if (paymentMethod === "WHATSAPP") {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customerName: form.customerName,
+            email: form.email,
+            phone: form.phone,
+            address: form.address,
+            city: form.city,
+            state: form.state,
+            pincode: form.pincode,
+            notes: form.notes,
+            items: items.map((i) => ({
+              productId: i.productId,
+              name: i.name,
+              image: i.image,
+              price: i.salePrice != null && i.salePrice < i.price ? i.salePrice : i.price,
+              quantity: i.quantity,
+              weight: i.weight,
+              variant: i.variant,
+              total: (i.salePrice != null && i.salePrice < i.price ? i.salePrice : i.price) * i.quantity,
+            })),
+            paymentMethod: "WHATSAPP",
+          }),
+        });
+        const order = await res.json();
+        if (!res.ok) throw new Error(order.error || "Failed to place WhatsApp order");
+
+        const billUrl = `${window.location.origin}/#/bill/${order.orderNumber}`;
+        const msg = formatWhatsAppOrderMessage({
+          storePhone,
+          brandName: "Satnam Singh Chana",
+          orderNumber: order.orderNumber,
+          customerName: form.customerName.trim(),
+          phone: form.phone.trim(),
+          address: form.address.trim(),
+          city: form.city.trim(),
+          state: form.state.trim(),
+          pincode: form.pincode.trim(),
+          notes: form.notes.trim(),
+          items: items.map((i) => {
+            const p = i.salePrice != null && i.salePrice < i.price ? i.salePrice : i.price;
+            return {
+              name: i.name,
+              quantity: i.quantity,
+              weight: i.weight,
+              variant: i.variant,
+              price: p,
+              total: p * i.quantity,
+            };
+          }),
+          subtotal: order.subtotal ?? sub,
+          discount: 0,
+          shipping: order.shipping ?? shipping,
+          total: order.total ?? total,
+          billUrl,
+          paymentPreference: "WhatsApp Order (UPI / Cash on Delivery)",
+        });
+
+        const waUrl = buildWhatsAppUrl(storePhone, msg);
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        clear();
+        toast.success(`Order #${order.orderNumber} saved! Redirecting to WhatsApp & Bill...`);
+        navigate(`/bill/${order.orderNumber}`);
+      } else if (paymentMethod === "RAZORPAY" && razorpayKeyId) {
         // 1. Create Razorpay order
         const createRes = await fetch("/api/checkout", {
           method: "POST",
@@ -368,9 +440,29 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
             <h2 className="mb-4 flex items-center gap-2 text-lg font-bold">
               <CreditCard size={18} className="text-primary" /> Payment Method
             </h2>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-3">
+              <button
+                type="button"
+                onClick={() => setPaymentMethod("WHATSAPP")}
+                className={cn(
+                  "flex items-center gap-3 rounded-xl border-2 p-3 text-left transition-all",
+                  paymentMethod === "WHATSAPP" ? "border-emerald-600 bg-emerald-50/70" : "border-border hover:border-emerald-600/50"
+                )}
+              >
+                <div className={cn(
+                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+                  paymentMethod === "WHATSAPP" ? "bg-[#25D366] text-white" : "bg-muted"
+                )}>
+                  {paymentMethod === "WHATSAPP" ? <Check size={16} /> : <MessageCircle size={16} />}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">WhatsApp Order</p>
+                  <p className="text-xs text-muted-foreground">Instant msg + Bill link</p>
+                </div>
+              </button>
               {paymentEnabled && (
                 <button
+                  type="button"
                   onClick={() => setPaymentMethod("RAZORPAY")}
                   className={cn(
                     "flex items-center gap-3 rounded-xl border-2 p-3 text-left transition-all",
@@ -491,10 +583,17 @@ export function Checkout({ freeShippingThreshold, shippingFee, razorpayKeyId, pa
               onClick={handlePlaceOrder}
               disabled={placing}
               size="lg"
-              className="mt-4 w-full gap-2 shadow-md"
+              className={cn(
+                "mt-4 w-full gap-2 shadow-md",
+                paymentMethod === "WHATSAPP" && "bg-[#25D366] text-white hover:bg-[#1ebd59]"
+              )}
             >
               {placing ? (
                 <><Loader2 size={17} className="animate-spin" /> Processing...</>
+              ) : paymentMethod === "WHATSAPP" ? (
+                <>
+                  <MessageCircle size={18} /> Place Order on WhatsApp
+                </>
               ) : (
                 <>
                   <ShieldCheck size={17} /> Place Order

@@ -193,9 +193,14 @@ export function OrderSuccess({ orderNumber }: OrderSuccessProps) {
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-3">
-        <Button onClick={() => navigate("/products")} size="lg" className="gap-2">
-          Continue Shopping <ArrowRight size={17} />
-        </Button>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button variant="outline" onClick={() => navigate(`/bill/${order.orderNumber}`)} size="lg" className="gap-2">
+            View Bill (Without GST) & Shipping Label
+          </Button>
+          <Button onClick={() => navigate("/products")} size="lg" className="gap-2">
+            Continue Shopping <ArrowRight size={17} />
+          </Button>
+        </div>
         <p className="text-xs text-muted-foreground">
           Order placed on {formatDate(order.createdAt)}
         </p>

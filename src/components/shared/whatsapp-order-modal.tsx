@@ -30,6 +30,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { formatINR } from "@/lib/utils";
+import { calculateWeightShipping } from "@/lib/shipping";
 import {
   formatWhatsAppOrderMessage,
   formatSingleProductWhatsAppMessage,
@@ -72,6 +73,7 @@ export function WhatsAppOrderModal({
     phone: "",
     address: "",
     city: "",
+    state: "Gujarat",
     pincode: "",
     notes: "",
   });
@@ -103,10 +105,14 @@ export function WhatsAppOrderModal({
   const sub = singleItem
     ? singleItem.price * singleItem.quantity
     : subtotal();
-  const discount = singleItem ? 0 : couponDiscount;
-  const freeThreshold = settings.freeShippingThreshold || 499;
-  const shipping = sub - discount >= freeThreshold || sub === 0 ? 0 : settings.shippingFee || 49;
-  const total = Math.max(0, sub - discount + shipping);
+  const discount = 0;
+  const weightCalc = calculateWeightShipping(
+    orderItems.map((i) => ({ weight: i.weight, quantity: i.quantity })),
+    form.state,
+    form.city
+  );
+  const shipping = weightCalc.shipping;
+  const total = Math.max(0, sub + shipping);
 
   const validate = () => {
     const err: Record<string, string> = {};
@@ -163,11 +169,10 @@ export function WhatsAppOrderModal({
           phone: form.phone.trim(),
           address: form.address.trim(),
           city: form.city.trim() || "Local",
-          state: "India",
-          pincode: form.pincode.trim() || "110001",
+          state: form.state.trim() || "Gujarat",
+          pincode: form.pincode.trim() || "384170",
           notes: form.notes.trim() || undefined,
           items: payloadItems,
-          couponCode: singleItem ? undefined : couponCode,
           paymentMethod: "WHATSAPP",
         }),
       });
@@ -177,7 +182,9 @@ export function WhatsAppOrderModal({
         throw new Error(orderData.error || "Failed to save order");
       }
 
-      // 2. Format WhatsApp text with official orderNumber
+      const billUrl = `${window.location.origin}/#/bill/${orderData.orderNumber}`;
+
+      // 2. Format WhatsApp text with official orderNumber + bill & shipping label link
       const message = formatWhatsAppOrderMessage({
         storePhone: settings.phone,
         brandName: settings.brandName,
@@ -186,14 +193,15 @@ export function WhatsAppOrderModal({
         phone: form.phone.trim(),
         address: form.address.trim(),
         city: form.city.trim(),
+        state: form.state.trim(),
         pincode: form.pincode.trim(),
         notes: form.notes.trim(),
         items: orderItems,
-        subtotal: sub,
-        discount,
-        shipping,
-        total,
-        couponCode: singleItem ? undefined : couponCode,
+        subtotal: orderData.subtotal ?? sub,
+        discount: 0,
+        shipping: orderData.shipping ?? shipping,
+        total: orderData.total ?? total,
+        billUrl,
         paymentPreference: "WhatsApp Order (UPI / Cash on Delivery)",
       });
 

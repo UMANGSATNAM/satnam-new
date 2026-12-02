@@ -11,6 +11,7 @@ import { ProductsList } from "@/components/store/products-list";
 import { ProductDetail } from "@/components/store/product-detail";
 import { Checkout } from "@/components/store/checkout";
 import { OrderSuccess } from "@/components/store/order-success";
+import { BillPage } from "@/components/store/bill-page";
 import { WishlistPage } from "@/components/store/wishlist";
 import { TrackOrderPage } from "@/components/store/track-order";
 import { CustomerAccountPage } from "@/components/store/customer-account";
@@ -80,10 +81,13 @@ export function AppShell({ products, categories, settings, storefront }: AppShel
         paymentEnabled={settings.paymentEnabled}
         codEnabled={settings.codEnabled}
         upiId={settings.upiId}
+        storePhone={settings.phone}
       />
     );
   } else if (segments[0] === "order" && segments[1]) {
     content = <OrderSuccess orderNumber={segments[1]} />;
+  } else if (segments[0] === "bill" && segments[1]) {
+    content = <BillPage orderNumber={segments[1]} settings={settings} />;
   } else if (segments[0] === "wishlist") {
     content = <WishlistPage products={products} />;
   } else if (segments[0] === "track" || segments[0] === "track-order") {
