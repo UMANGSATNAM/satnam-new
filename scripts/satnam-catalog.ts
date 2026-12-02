@@ -17,7 +17,7 @@ const CATEGORIES = [
   {
     slug: "roasted-peanuts",
     name: "Roasted Sing",
-    description: "Traditionally roasted Khari Sing — crispy, salted peanuts in 200g & 400g packs.",
+    description: "Traditionally roasted Khari Sing and Mori Sing — 250g & 500g packs.",
     color: "#e9d7c1",
     icon: "🥜",
     image: `${IMG}/khari-sing.webp`,
@@ -26,7 +26,7 @@ const CATEGORIES = [
   {
     slug: "roasted-chana",
     name: "Roasted Chana",
-    description: "Export-quality Khara Chana, roasted the traditional way with salt & turmeric.",
+    description: "Export-quality Khara Chana & Mora Chana, roasted the traditional way.",
     color: "#efd27a",
     icon: "🫘",
     image: `${IMG}/khara-chana.webp`,
@@ -77,8 +77,8 @@ const PRODUCTS: {
   shortDescription: string;
   description: string;
   images: string[];
-  price: number; // MRP (kata hua)
-  salePrice: number | null; // Online price
+  price: number;
+  salePrice: number | null;
   weight: string;
   variants: Variant[];
   tags: string[];
@@ -89,18 +89,62 @@ const PRODUCTS: {
   isBestseller?: boolean;
 }[] = [
   {
+    slug: "satnam-traditionally-roasted-khari-sing",
+    name: "Satnam Traditionally Roasted Khari Sing",
+    category: "roasted-peanuts",
+    shortDescription: "Gujarat's classic salted roasted peanuts — rich in fibre, good fat & protein. 250g (₹50) & 500g (₹100).",
+    description:
+      "Satnam Traditionally Roasted Khari Sing is the classic Gujarati salted peanut, roasted the traditional way so every peanut stays crisp and evenly salted. Rich in fibre, contains good fat, fights free-radicals and is a good source of protein — with no artificial colours or flavours.",
+    images: [`${IMG}/khari-sing.webp`],
+    price: 50,
+    salePrice: null,
+    weight: "250g",
+    variants: [
+      { label: "250g", value: "250g", price: 50 },
+      { label: "500g", value: "500g", price: 100 },
+    ],
+    tags: ["khari sing", "peanuts", "salted", "traditionally roasted", "high protein", "250g", "500g"],
+    ingredients: "Peanuts, Salt",
+    benefits: ["Rich In Fibre", "Good Source Of Protein", "No Artificial Colours & Flavours", "Traditionally Roasted"],
+    isFeatured: true,
+    isBestseller: true,
+  },
+  {
+    slug: "satnam-mori-sing",
+    name: "Satnam Mori Sing (Plain Roasted Peanuts)",
+    category: "roasted-peanuts",
+    shortDescription: "Plain roasted peanuts with no salt or masala — pure, simple crunch. 250g (₹50) & 500g (₹100).",
+    description:
+      "Satnam Mori Sing is plain roasted peanuts — no salt, no masala, just the natural taste of well-roasted sing. Ideal for fasting days, cooking, or anyone who prefers pure unsalted peanuts with no added colour or preservatives.",
+    images: [`${IMG}/mori-sing.webp`],
+    price: 50,
+    salePrice: null,
+    weight: "250g",
+    variants: [
+      { label: "250g", value: "250g", price: 50 },
+      { label: "500g", value: "500g", price: 100 },
+    ],
+    tags: ["mori sing", "plain peanuts", "unsalted", "roasted peanuts", "250g", "500g"],
+    ingredients: "Peanuts",
+    benefits: BENEFITS,
+    isFeatured: true,
+  },
+  {
     slug: "satnam-roasted-khara-chana",
     name: "Satnam Roasted Khara Chana",
     category: "roasted-chana",
-    shortDescription: "Export-quality roasted chana with salt & turmeric (haldi). 400g family pack — ₹100 (MRP ₹110).",
+    shortDescription: "Export-quality roasted chana with salt & turmeric (haldi). 250g (₹45) & 400g (₹75).",
     description:
-      "Satnam Roasted Khara Chana is whole chana roasted the traditional way and lightly seasoned with salt and turmeric. Crunchy, wholesome and export quality, with 60g protein per pack and no added colour or preservatives. A protein-rich snack the whole family can enjoy.",
+      "Satnam Roasted Khara Chana is whole chana roasted the traditional way and lightly seasoned with salt and turmeric. Crunchy, wholesome and export quality, with no added colour or preservatives. A protein-rich snack the whole family can enjoy.",
     images: [`${IMG}/khara-chana.webp`, `${IMG}/khara-chana-back.webp`],
-    price: 110,
-    salePrice: 100,
-    weight: "400g",
-    variants: [],
-    tags: ["khara chana", "roasted chana", "haldi", "export quality", "protein", "400g"],
+    price: 45,
+    salePrice: null,
+    weight: "250g",
+    variants: [
+      { label: "250g", value: "250g", price: 45 },
+      { label: "400g", value: "400g", price: 75 },
+    ],
+    tags: ["khara chana", "roasted chana", "haldi", "export quality", "protein", "250g", "400g"],
     ingredients: "Grams, Salt, Turmeric",
     nutritionalInfo: CHANA_NUTRITION,
     benefits: [...BENEFITS, "Export Quality"],
@@ -108,15 +152,36 @@ const PRODUCTS: {
     isBestseller: true,
   },
   {
+    slug: "satnam-mora-chana",
+    name: "Satnam Mora Chana (Plain Roasted Chana)",
+    category: "roasted-chana",
+    shortDescription: "Plain roasted chana with no salt or masala — wholesome and protein rich. 250g (₹45) & 400g (₹75).",
+    description:
+      "Satnam Mora Chana is plain roasted chana — no salt, no masala, just crunchy roasted chana the way it has always been made. A light, protein-rich snack with no added colour or preservatives.",
+    images: [`${IMG}/mora-chana.webp`],
+    price: 45,
+    salePrice: null,
+    weight: "250g",
+    variants: [
+      { label: "250g", value: "250g", price: 45 },
+      { label: "400g", value: "400g", price: 75 },
+    ],
+    tags: ["mora chana", "plain chana", "unsalted", "roasted chana", "250g", "400g"],
+    ingredients: "Roasted Chana",
+    nutritionalInfo: CHANA_NUTRITION,
+    benefits: BENEFITS,
+    isFeatured: true,
+  },
+  {
     slug: "satnam-chatpata-masala-chana",
     name: "Satnam Chatpata Masala Chana",
     category: "masala-range",
-    shortDescription: "Export-quality roasted chana in a bold chatpata masala coating. 400g pack — ₹110 (MRP ₹130).",
+    shortDescription: "Export-quality roasted chana in a bold chatpata masala coating. 400g pack — ₹90.",
     description:
       "Satnam Chatpata Masala Chana is roasted chana coated in a bold, tangy masala with red chilli and mango powder. Export quality, traditionally roasted and free from added colour and preservatives. High in protein and full of crunch.",
     images: [`${IMG}/masala-chana-family.webp`, `${IMG}/masala-chana-back.webp`],
-    price: 130,
-    salePrice: 110,
+    price: 90,
+    salePrice: null,
     weight: "400g",
     variants: [],
     tags: ["masala chana", "chatpata", "spicy", "roasted chana", "export quality", "400g"],
@@ -127,23 +192,20 @@ const PRODUCTS: {
     isBestseller: true,
   },
   {
-    slug: "satnam-traditionally-roasted-khari-sing",
-    name: "Satnam Traditionally Roasted Khari Sing",
-    category: "roasted-peanuts",
-    shortDescription: "Gujarat's classic salted roasted peanuts — rich in fibre, good fat & protein. Available in 200g & 400g.",
+    slug: "satnam-masala-sing",
+    name: "Satnam Masala Sing",
+    category: "masala-range",
+    shortDescription: "Crunchy roasted peanuts tossed in chatpata red chilli masala. 200g pack — ₹50.",
     description:
-      "Satnam Traditionally Roasted Khari Sing is the classic Gujarati salted peanut, roasted the traditional way so every peanut stays crisp and evenly salted. Rich in fibre, contains good fat, fights free-radicals and is a good source of protein — with no artificial colours or flavours.",
-    images: [`${IMG}/khari-sing.webp`],
-    price: 65,
-    salePrice: 55,
+      "Satnam Masala Sing is crunchy roasted peanuts coated in a spicy, tangy masala of red chilli and Indian spices. Traditionally roasted with no added colour or preservatives — the perfect chatpata snack.",
+    images: [`${IMG}/masala-sing.webp`],
+    price: 50,
+    salePrice: null,
     weight: "200g",
-    variants: [
-      { label: "200g", value: "200g", mrp: 65, price: 55 },
-      { label: "400g", value: "400g", mrp: 130, price: 110 },
-    ],
-    tags: ["khari sing", "peanuts", "salted", "traditionally roasted", "high protein", "200g", "400g"],
-    ingredients: "Peanuts, Salt",
-    benefits: ["Rich In Fibre", "Good Source Of Protein", "No Artificial Colours & Flavours", "Traditionally Roasted"],
+    variants: [],
+    tags: ["masala sing", "masala peanuts", "spicy", "chatpata", "200g"],
+    ingredients: "Peanuts, Red Chilli, Spices, Salt",
+    benefits: BENEFITS,
     isFeatured: true,
     isBestseller: true,
   },
