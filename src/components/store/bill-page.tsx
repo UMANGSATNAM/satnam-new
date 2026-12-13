@@ -11,12 +11,15 @@ import {
   MapPin,
   FileText,
   Package,
+  Copy,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/lib/router";
 import { formatINR, formatDate } from "@/lib/utils";
 import { calculateWeightShipping } from "@/lib/shipping";
 import { buildWhatsAppUrl, formatWhatsAppOrderMessage, WHATSAPP_ORDER_NUMBER } from "@/lib/whatsapp";
+import { toast } from "sonner";
 import type { Order, Settings } from "@/lib/types";
 
 interface BillPageProps {
@@ -28,6 +31,8 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
   const { navigate } = useRouter();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [copiedLabel, setCopiedLabel] = useState(false);
+  const [printMode, setPrintMode] = useState<"both" | "label">("both");
 
   useEffect(() => {
     fetch(`/api/orders/${orderNumber}?by=number`)
@@ -92,6 +97,39 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
     window.open(buildWhatsAppUrl(WHATSAPP_ORDER_NUMBER, msg), "_blank", "noopener,noreferrer");
   };
 
+  const copyShippingLabel = async () => {
+    const labelText = [
+      "TO (DELIVER TO):",
+      `Name: ${order.customerName}`,
+      `Mobile: ${order.phone}`,
+      `Address: ${order.address}, ${order.city}, ${order.state} - ${order.pincode}`,
+      "",
+      "FROM (SHIPPER):",
+      "Satnam Sing Chana (Satnam Traders)",
+      "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170",
+      "Phone: +91 88498 66193 | +91 81559 92672",
+      "Email: info@satnamsingchana.in | www.satnamsingchana.in",
+      "",
+      `Order #: ${order.orderNumber} | Weight: ${weightInfo.totalKg} kg | Items: ${order.items.reduce((s, i) => s + i.quantity, 0)} | Mode: ${order.paymentMethod} | Total: ${formatINR(order.total)}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(labelText);
+      setCopiedLabel(true);
+      toast.success("Shipping Label copied! Ready to paste.");
+      setTimeout(() => setCopiedLabel(false), 2000);
+    } catch {
+      toast.error("Failed to copy");
+    }
+  };
+
+  const triggerPrint = (mode: "both" | "label") => {
+    setPrintMode(mode);
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => setPrintMode("both"), 300);
+    }, 60);
+  };
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 print:max-w-none print:p-0">
       {/* Action bar (hidden in print) */}
@@ -100,17 +138,24 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
           <ArrowLeft size={15} /> Store
         </Button>
         <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={copyShippingLabel} className="gap-1.5">
+            {copiedLabel ? <Check size={15} className="text-emerald-600" /> : <Copy size={15} />}
+            {copiedLabel ? "Label Copied!" : "Copy Shipping Label"}
+          </Button>
           <Button variant="outline" size="sm" onClick={openWhatsApp} className="gap-1.5 border-emerald-600/40 text-emerald-700 hover:bg-emerald-50">
             <MessageCircle size={15} /> Send on WhatsApp
           </Button>
-          <Button size="sm" onClick={() => window.print()} className="gap-1.5">
-            <Printer size={15} /> Print / Save PDF
+          <Button variant="outline" size="sm" onClick={() => triggerPrint("label")} className="gap-1.5">
+            <Package size={15} /> Print Label Only
+          </Button>
+          <Button size="sm" onClick={() => triggerPrint("both")} className="gap-1.5">
+            <Printer size={15} /> Print Bill + Label
           </Button>
         </div>
       </div>
 
-      {/* 1. INVOICE / BILL (WITHOUT GST) */}
-      <section className="overflow-hidden rounded-2xl border-2 border-foreground/20 bg-white text-black shadow-sm print:rounded-none print:border print:shadow-none">
+      {/* 1. INVOICE / BILL */}
+      <section className={printMode === "label" ? "hidden print:hidden" : "overflow-hidden rounded-2xl border-2 border-foreground/20 bg-white text-black shadow-sm print:rounded-none print:border print:shadow-none"}>
         {/* Header */}
         <div className="border-b-2 border-foreground/15 bg-[#f7f4ec] px-6 py-5 print:bg-white">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -233,8 +278,8 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
         <div className="flex-1 border-t-2 border-dashed border-border" />
       </div>
 
-      {/* 2. SHIPPING LABEL (Always starts on Page 2 when printing) */}
-      <section className="rounded-2xl border-2 border-dashed border-black bg-white p-6 text-black shadow-sm print:mt-0 print:break-before-page print:break-inside-avoid print:rounded-none print:shadow-none">
+      {/* 2. SHIPPING LABEL (Always starts on Page 2 when printing both, or Page 1 when printing label only) */}
+      <section className={`rounded-2xl border-2 border-dashed border-black bg-white p-6 text-black shadow-sm print:mt-0 print:break-inside-avoid print:rounded-none print:shadow-none ${printMode === "both" ? "print:break-before-page" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
           <div className="flex items-center gap-2">
             <Package size={20} />
@@ -242,12 +287,22 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
               SHIPPING LABEL
             </span>
           </div>
-          <div className="text-right text-xs">
-            <span className="font-bold">ORDER #{order.orderNumber}</span>
-            <span className="mx-2">|</span>
-            <span className="font-semibold">{order.paymentMethod}</span>
-            <span className="mx-2">|</span>
-            <span className="font-bold">{formatINR(order.total)}</span>
+          <div className="flex items-center gap-3 text-right text-xs">
+            <button
+              type="button"
+              onClick={copyShippingLabel}
+              className="inline-flex items-center gap-1 rounded-md border border-neutral-300 bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-black hover:bg-neutral-200 print:hidden"
+            >
+              {copiedLabel ? <Check size={12} /> : <Copy size={12} />}
+              {copiedLabel ? "Copied" : "Copy Label"}
+            </button>
+            <div>
+              <span className="font-bold">ORDER #{order.orderNumber}</span>
+              <span className="mx-2">|</span>
+              <span className="font-semibold">{order.paymentMethod}</span>
+              <span className="mx-2">|</span>
+              <span className="font-bold">{formatINR(order.total)}</span>
+            </div>
           </div>
         </div>
 
@@ -275,13 +330,16 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
                 FROM (SHIPPER):
               </p>
               <p className="mt-1 text-sm font-extrabold text-black">
-                SATNAM TRADERS ({settings.brandName})
+                SATNAM SING CHANA (Satnam Traders)
               </p>
               <p className="mt-1 text-xs leading-relaxed text-neutral-700">
-                {settings.address || "Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170"}
+                Zavori Paru, Behind LIC Office, Station Road, Unjha, Gujarat - 384170
               </p>
               <p className="mt-1.5 text-xs font-bold text-black">
                 Ph: +91 88498 66193 | +91 81559 92672
+              </p>
+              <p className="mt-0.5 text-[11px] text-neutral-700">
+                info@satnamsingchana.in • www.satnamsingchana.in
               </p>
             </div>
 

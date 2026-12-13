@@ -1027,6 +1027,15 @@ function OrdersView({ settings }: { settings: Settings }) {
                     <div className="flex justify-end gap-1">
                       <Button
                         variant="ghost"
+                        size="sm"
+                        className="h-7 px-2 text-[11px]"
+                        title="Open Bill & Shipping Label"
+                        onClick={() => window.open(`/#/bill/${o.orderNumber}`, "_blank")}
+                      >
+                        Bill & Label
+                      </Button>
+                      <Button
+                        variant="ghost"
                         size="icon"
                         className="h-7 w-7"
                         title="Print Invoice"
