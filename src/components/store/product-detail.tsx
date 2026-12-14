@@ -104,10 +104,10 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
   }
 
   const variant = product.variants?.[selectedVariant] || product.variants?.[0];
-  const basePrice = variant?.mrp ?? product.price;
-  const variantSale = variant?.price != null ? variant.price : product.salePrice;
-  const variantPrice = effectivePrice(basePrice, variantSale);
-  const discount = discountPercent(basePrice, variantSale);
+  const hasVariantPrice = variant?.price != null;
+  const basePrice = hasVariantPrice ? (variant.mrp ?? variant.price!) : product.price;
+  const variantPrice = hasVariantPrice ? variant.price! : effectivePrice(product.price, product.salePrice);
+  const discount = discountPercent(basePrice, variantPrice);
   const images = product.images?.length ? product.images : ["/products/satnam/khari-sing.webp"];
   const isWished = wishlist.has(product.id);
 
@@ -127,7 +127,7 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
       name: product.name,
       image: images[0],
       price: basePrice,
-      salePrice: variantSale,
+      salePrice: variantPrice < basePrice ? variantPrice : null,
       quantity,
       weight: variant?.label || product.weight || undefined,
       variant: variant?.value,
@@ -153,7 +153,7 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
       name: product.name,
       image: images[0],
       price: basePrice,
-      salePrice: variantSale,
+      salePrice: variantPrice < basePrice ? variantPrice : null,
       quantity,
       weight: variant?.label || product.weight || undefined,
       variant: variant?.value,
@@ -738,10 +738,10 @@ export function ProductDetail({ slug, freeShippingThreshold }: ProductDetailProp
       )}
 
       {/* Sticky mobile add-to-cart */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-border bg-card/95 p-3 backdrop-blur sm:bottom-0 lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-3">
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground">{product.weight}</p>
+            <p className="text-xs text-muted-foreground">{variant?.label || product.weight}</p>
             <p className="text-lg font-bold">{formatINR(variantPrice * quantity)}</p>
           </div>
           <Button
@@ -766,7 +766,7 @@ const FAQS = [
   { q: "Are your products 100% natural?", a: "Yes! All our roasted chana and peanuts are 100% natural with no artificial colors, preservatives, or additives. We use only premium quality ingredients and traditional roasting methods." },
   { q: "How is the packaging?", a: "We use vacuum-sealed packaging to lock in freshness, crunch, and flavor. Each pack is sealed at the source to ensure you receive the product at peak freshness." },
   { q: "What is the shelf life?", a: "Our products have a shelf life of 6 months from the manufacturing date when stored properly in a cool, dry place." },
-  { q: "Do you offer free shipping?", a: "Yes! We offer free shipping on all orders above ₹499. Orders below ₹499 incur a nominal shipping fee of ₹49." },
+  { q: "What are the delivery charges?", a: "Delivery charges are weight-based: ₹20/kg in Gujarat, ₹30/kg in Mumbai, and ₹50/kg across the rest of India." },
   { q: "What is your return policy?", a: "We offer a 7-day return policy. If you receive a damaged or defective product, please contact us within 7 days with photos for a full refund or replacement." },
   { q: "Are your products FSSAI certified?", a: "Yes, all our products are manufactured in FSSAI-certified facilities and comply with all food safety standards." },
 ];

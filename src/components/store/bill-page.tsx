@@ -41,6 +41,16 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
       .finally(() => setLoading(false));
   }, [orderNumber]);
 
+  useEffect(() => {
+    if (!order) return;
+    const prevTitle = document.title;
+    const labelType = printMode === "label" ? "Shipping Label" : "Bill & Shipping Label";
+    document.title = `${order.customerName} - ${order.orderNumber} (${labelType})`;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [order, printMode]);
+
   if (loading) {
     return (
       <div className="mx-auto flex max-w-3xl items-center justify-center px-4 py-32">
@@ -124,6 +134,8 @@ export function BillPage({ orderNumber, settings }: BillPageProps) {
 
   const triggerPrint = (mode: "both" | "label") => {
     setPrintMode(mode);
+    const labelType = mode === "label" ? "Shipping Label" : "Bill & Shipping Label";
+    document.title = `${order.customerName} - ${order.orderNumber} (${labelType})`;
     setTimeout(() => {
       window.print();
       setTimeout(() => setPrintMode("both"), 300);
